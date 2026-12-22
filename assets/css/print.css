@@ -517,6 +517,15 @@
 		margin: 0;
 	}
 
+	/* The whole page uses the receipt's paper: switching back after it would feed a blank sheet */
+	body:has(.cmshop-receipt) {
+		page: cmshop-thermal;
+	}
+
+	body:has(.cmshop-invoice) {
+		page: cmshop-a4;
+	}
+
 	/* Printable width of the roll: 72 mm on 80 mm paper, 48 mm on 58 mm. */
 	.cmshop-receipt {
 		page: cmshop-thermal;

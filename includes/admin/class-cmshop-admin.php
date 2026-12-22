@@ -90,6 +90,7 @@ final class Cmshop_Admin {
 		}
 
 		wp_enqueue_style( 'cmshop-admin', CMSHOP_URL . 'assets/css/admin.css', array(), CMSHOP_VERSION );
+		wp_enqueue_style( 'cmshop-shell', CMSHOP_URL . 'assets/css/shell.css', array( 'cmshop-admin' ), CMSHOP_VERSION );
 		wp_enqueue_style( 'cmshop-print', CMSHOP_URL . 'assets/css/print.css', array( 'cmshop-admin' ), CMSHOP_VERSION );
 		wp_enqueue_style( 'cmshop-money', CMSHOP_URL . 'assets/css/admin-money.css', array( 'cmshop-admin' ), CMSHOP_VERSION );
 
@@ -97,6 +98,10 @@ final class Cmshop_Admin {
 			wp_enqueue_style( 'cmshop-dashboard', CMSHOP_URL . 'assets/css/dashboard.css', array( 'cmshop-admin' ), CMSHOP_VERSION );
 		}
 		wp_enqueue_script( 'cmshop-admin', CMSHOP_URL . 'assets/js/admin.js', array(), CMSHOP_VERSION, true );
+
+		if ( false !== strpos( $hook, 'cmshop-settings' ) ) {
+			wp_enqueue_media();
+		}
 
 		if ( false !== strpos( $hook, 'cmshop-items' ) && in_array( 'stickers', array( $this->action(), $this->query_key( 'action2' ) ), true ) ) {
 			$size = Cmshop_Stickers::sizes()[ self::sticker_size() ];

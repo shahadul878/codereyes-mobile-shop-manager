@@ -43,6 +43,10 @@ final class Cmshop_Settings {
 			// Stored as the percentage text ("1.5") so sanitising twice changes nothing.
 			'commission_rate' => '0',
 			'commission_base' => Cmshop_Commission::ON_SALES,
+			'logo_id'         => 0,
+			'app_shell'       => 1,
+			// Off until the shop asks for it: wp-login.php belongs to the whole site.
+			'login_page'      => 0,
 			'wa_country'      => Cmshop_Whatsapp::DEFAULT_COUNTRY,
 			// Empty templates use the built-in (translated) wording.
 			'wa_receipt'      => '',
@@ -102,6 +106,17 @@ final class Cmshop_Settings {
 	 */
 	public static function get( string $key ) {
 		return self::all()[ $key ] ?? null;
+	}
+
+	/**
+	 * Address of the shop's logo.
+	 *
+	 * @return string Empty when none is chosen.
+	 */
+	public static function logo_url(): string {
+		$id = (int) self::get( 'logo_id' );
+
+		return $id > 0 ? (string) wp_get_attachment_image_url( $id, 'medium' ) : '';
 	}
 
 	/**
@@ -168,6 +183,9 @@ final class Cmshop_Settings {
 			'woo_sync'        => empty( $input['woo_sync'] ) ? 0 : 1,
 			'commission_rate' => Cmshop_Commission::rate_text( Cmshop_Commission::rate( $text( 'commission_rate', 8 ) ) ),
 			'commission_base' => Cmshop_Commission::ON_PROFIT === ( $input['commission_base'] ?? '' ) ? Cmshop_Commission::ON_PROFIT : Cmshop_Commission::ON_SALES,
+			'logo_id'         => wp_attachment_is_image( absint( $input['logo_id'] ?? 0 ) ) ? absint( $input['logo_id'] ) : 0,
+			'app_shell'       => empty( $input['app_shell'] ) ? 0 : 1,
+			'login_page'      => empty( $input['login_page'] ) ? 0 : 1,
 			'wa_country'      => Cmshop_Whatsapp::country( $text( 'wa_country', 6 ) ),
 			'wa_receipt'      => self::template( $area( 'wa_receipt' ), Cmshop_Messages::RECEIPT ),
 			'wa_repair'       => self::template( $area( 'wa_repair' ), Cmshop_Messages::REPAIR ),

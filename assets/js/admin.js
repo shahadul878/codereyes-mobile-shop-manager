@@ -39,6 +39,57 @@
 		document.querySelectorAll( 'form[data-sent]' ).forEach( ( form ) => delete form.dataset.sent );
 	} );
 
+	// Sidebar drawer on small screens.
+	const toggle = document.querySelector( '.cmshop-shell__toggle' );
+
+	if ( toggle ) {
+		const setMenu = ( open ) => {
+			document.body.classList.toggle( 'cmshop-menu-open', open );
+			toggle.setAttribute( 'aria-expanded', String( open ) );
+		};
+
+		toggle.addEventListener( 'click', () => {
+			setMenu( true );
+			document.querySelector( '.cmshop-side a' ).focus();
+		} );
+		document.addEventListener( 'click', ( event ) => {
+			if ( ! event.target.closest( '.cmshop-side, .cmshop-shell__toggle' ) ) {
+				setMenu( false );
+			}
+		} );
+		document.addEventListener( 'keydown', ( event ) => {
+			if ( 'Escape' === event.key && document.body.classList.contains( 'cmshop-menu-open' ) ) {
+				setMenu( false );
+				toggle.focus();
+			}
+		} );
+	}
+
+	// Settings: choose the shop logo from the Media Library.
+	const logo = document.querySelector( '[data-cmshop-logo]' );
+
+	if ( logo && window.wp && window.wp.media ) {
+		const show = ( id, url ) => {
+			const image = logo.querySelector( 'img' );
+
+			logo.querySelector( 'input' ).value = id;
+			image.src = url;
+			image.hidden = ! url;
+			logo.querySelector( '[data-remove]' ).hidden = ! url;
+		};
+
+		logo.querySelector( '[data-choose]' ).addEventListener( 'click', () => {
+			const frame = window.wp.media( { library: { type: 'image' }, multiple: false } );
+
+			frame.on( 'select', () => {
+				const picked = frame.state().get( 'selection' ).first().toJSON();
+				show( picked.id, picked.sizes && picked.sizes.medium ? picked.sizes.medium.url : picked.url );
+			} );
+			frame.open();
+		} );
+		logo.querySelector( '[data-remove]' ).addEventListener( 'click', () => show( 0, '' ) );
+	}
+
 	// Cash register: add up the note count as it is typed and compare with what should be there.
 	const counter = document.querySelector( '.cmshop-count' );
 

@@ -1,77 +1,184 @@
 /* Codereyes Mobile Shop Manager — dashboard (KPIs, charts, lists). Uses tokens from admin.css. */
 
-.cmshop-dashboard .cmshop-hero {
-	margin-bottom: 18px;
-}
+/* ---------- Day heading ---------- */
 
-/* ---------- KPI cards ---------- */
-
-.cmshop-kpis {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 14px;
-	margin-bottom: 16px;
-}
-
-.cmshop-kpi {
-	position: relative;
-	padding: 16px 18px;
-	overflow: hidden;
-	border: 1px solid var(--cmshop-line);
-	border-radius: var(--cmshop-radius-lg);
-	background: var(--cmshop-surface);
-	box-shadow: var(--cmshop-shadow-sm);
-}
-
-.cmshop-kpi::before {
-	position: absolute;
-	inset: 0 0 auto;
-	height: 3px;
-	background: var(--cmshop-accent);
-	content: "";
-}
-
-.cmshop-kpi--alert::before {
-	background: var(--cmshop-warn);
-}
-
-.cmshop-kpi h2 {
+.cmshop-dayhead {
 	display: flex;
-	gap: 6px;
-	align-items: center;
-	margin: 0 0 6px;
-	color: var(--cmshop-muted);
-	font-size: 12px;
-	font-weight: 600;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: end;
+	justify-content: space-between;
+	margin: 8px 0 24px;
 }
 
-.cmshop-kpi h2 .dashicons {
-	width: 16px;
-	height: 16px;
-	color: var(--cmshop-accent);
-	font-size: 16px;
-}
-
-.cmshop-kpi--alert h2 .dashicons {
-	color: var(--cmshop-warn);
-}
-
-.cmshop-kpi__value {
+.cmshop-wrap .cmshop-dayhead h1 {
 	margin: 0;
+	padding: 0;
 	color: var(--cmshop-ink);
-	font-size: 26px;
-	font-weight: 700;
-	line-height: 1.2;
-	letter-spacing: -0.01em;
-	font-variant-numeric: tabular-nums;
+	font-size: clamp(26px, 2.6vw, 36px);
+	font-weight: 650;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
 }
 
-.cmshop-kpi__meta {
+.cmshop-dayhead p {
 	margin: 6px 0 0;
 	color: var(--cmshop-muted);
+	font-size: 14px;
+}
+
+.cmshop-dayhead__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+/* ---------- Today: the one dark surface on the page ---------- */
+
+.cmshop-today {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+	gap: 32px 56px;
+	margin-bottom: 20px;
+	padding: 36px 40px;
+	border-radius: 24px;
+	background: linear-gradient(200deg, #1b3a5c 0%, var(--cmshop-night) 62%);
+	color: #fff;
+}
+
+.cmshop-today h2 {
+	margin: 0;
+	color: #b4c2d6;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.cmshop-today__total {
+	margin: 6px 0 0;
+	font-size: clamp(38px, 4.4vw, 64px);
+	font-weight: 650;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.045em;
+	line-height: 1.05;
+	overflow-wrap: anywhere;
+}
+
+.cmshop-today__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+	align-items: center;
+	margin: 12px 0 0;
+	color: #b4c2d6;
+	font-size: 14px;
+}
+
+.cmshop-today__rows {
+	margin: 28px 0 0;
+}
+
+.cmshop-today__rows > div {
+	display: flex;
+	gap: 16px;
+	align-items: baseline;
+	justify-content: space-between;
+	padding: 13px 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.cmshop-today__rows dt {
+	color: #b4c2d6;
+	font-size: 14px;
+}
+
+.cmshop-today__rows dd {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}
+
+.cmshop-today__rows small {
+	display: block;
+	margin-top: 2px;
+	color: #9fb0c8;
 	font-size: 12.5px;
+	font-weight: 400;
+}
+
+.cmshop-today__rows a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: rgba(255, 255, 255, 0.4);
+	text-underline-offset: 4px;
+}
+
+.cmshop-today__rows a:hover {
+	text-decoration-color: currentColor;
+}
+
+.cmshop-today__rows a:focus-visible {
+	border-radius: 4px;
+	box-shadow: 0 0 0 2px #2dd4bf;
+	outline: 2px solid transparent;
+}
+
+.cmshop-today__rows .is-owed dd {
+	color: #fcd34d;
+}
+
+.cmshop-today__chart {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.cmshop-today__chart .cmshop-panel__head p,
+.cmshop-today__chart .cmshop-legend {
+	color: #b4c2d6;
+}
+
+.cmshop-today__chart .cmshop-bars {
+	flex: 1;
+	min-height: 210px;
+	border-color: rgba(255, 255, 255, 0.2);
+	background: none;
+}
+
+.cmshop-today__chart :is(.cmshop-bars__total, .cmshop-legend__dot--total) {
+	background: #4b6b8c;
+}
+
+.cmshop-today__chart :is(.cmshop-bars__profit, .cmshop-legend__dot--profit) {
+	background: #2dd4bf;
+}
+
+.cmshop-today__chart .cmshop-bars__label {
+	color: #9fb0c8;
+}
+
+.cmshop-today__empty {
+	margin: auto;
+	color: #b4c2d6;
+}
+
+.cmshop-today--staff .cmshop-today__rows {
+	margin: 0;
+}
+
+.cmshop-today--staff .cmshop-today__rows > div:first-child {
+	border-top: 0;
+}
+
+.cmshop-today .cmshop-delta--up {
+	background: rgba(45, 212, 191, 0.18);
+	color: #5eead4;
+}
+
+.cmshop-today .cmshop-delta--down {
+	background: rgba(248, 113, 113, 0.2);
+	color: #fecaca;
 }
 
 .cmshop-delta {
@@ -108,8 +215,8 @@
 	margin-bottom: 16px;
 }
 
-.cmshop-dash-grid--three {
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+.cmshop-dash-grid--even {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .cmshop-dashboard .cmshop-panel {
@@ -374,11 +481,11 @@
 }
 
 .cmshop-tasks__item--info {
-	background: #f3e8ff;
+	background: var(--cmshop-info-soft);
 }
 
 .cmshop-tasks__item--info .dashicons {
-	color: #6d28d9;
+	color: var(--cmshop-info);
 }
 
 .cmshop-tasks__item--warn {
@@ -398,20 +505,22 @@
 	box-shadow: none;
 }
 
-@media (max-width: 1280px) {
-	.cmshop-kpis {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
+@media (max-width: 1100px) {
+	.cmshop-today,
 	.cmshop-dash-grid,
-	.cmshop-dash-grid--three {
+	.cmshop-dash-grid--even {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
 @media (max-width: 600px) {
-	.cmshop-kpis {
-		grid-template-columns: minmax(0, 1fr);
+	.cmshop-today {
+		padding: 24px 20px;
+		border-radius: 18px;
+	}
+
+	.cmshop-dayhead__actions .button {
+		flex: 1 1 auto;
 	}
 
 	.cmshop-bars {

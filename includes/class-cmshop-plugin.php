@@ -71,6 +71,7 @@ final class Cmshop_Plugin {
 		'services/class-cmshop-messages.php',
 		'services/class-cmshop-purchase-service.php',
 		'class-cmshop-staff.php',
+		'class-cmshop-login.php',
 		'class-cmshop-rest.php',
 		'frontend/class-cmshop-rate-limit.php',
 		'frontend/class-cmshop-repair-tracker.php',
@@ -97,6 +98,7 @@ final class Cmshop_Plugin {
 		'admin/class-cmshop-repairs-table.php',
 		'admin/class-cmshop-customers-table.php',
 		'admin/class-cmshop-admin.php',
+		'admin/class-cmshop-shell.php',
 		'admin/class-cmshop-actions.php',
 		'admin/class-cmshop-export.php',
 		'admin/class-cmshop-dashboard.php',
@@ -132,6 +134,7 @@ final class Cmshop_Plugin {
 			$part->register();
 		}
 
+		( new Cmshop_Login() )->register();
 		( new Cmshop_Blocks() )->register();
 		( new Cmshop_Elementor() )->register();
 
@@ -153,6 +156,7 @@ final class Cmshop_Plugin {
 			self::load( self::ADMIN_FILES );
 			add_action( 'admin_init', array( 'Cmshop_Installer', 'ensure_capability' ) );
 			( new Cmshop_Admin() )->register();
+			( new Cmshop_Shell() )->register();
 			( new Cmshop_Actions() )->register();
 			( new Cmshop_Supplier_Actions() )->register();
 			( new Cmshop_Export() )->register();

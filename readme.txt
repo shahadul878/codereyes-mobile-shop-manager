@@ -4,7 +4,7 @@ Tags: mobile shop, pos, imei, phone repair, elementor
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.1
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,12 @@ Codereyes Mobile Shop Manager is a complete back office for mobile phone shops t
 
 * The "Shop Cashier" role sells, takes repairs, collects dues and runs their own cash register, but never sees cost prices, profit, suppliers, sales reports or other people's cash registers, and cannot void, refund or change stock.
 * Staff commission as a percentage of sales or of profit, with a report per person. Cashiers see their own figure on their dashboard when it is a percentage of sales.
+
+**Your shop's look**
+
+* The Mobile Shop screens have their own sidebar with your logo and shop name, and work on phones and tablets. Prefer the WordPress menu? Turn the sidebar off in Settings.
+* An optional login page with your shop's name, logo and contact details. It only changes the look: logging in works as before.
+* Cashiers go straight to their own dashboard when they log in.
 
 **Repairs**
 
@@ -147,6 +153,10 @@ This plugin does not contact any outside server on its own. It has one optional 
 
 WooCommerce sync, when you turn it on, only talks to WooCommerce on your own site.
 
+== Credits ==
+
+The Geist typeface by Vercel is bundled under the SIL Open Font License 1.1 (assets/fonts/geist-OFL.txt). It is served from your own site.
+
 == Screenshots ==
 
 1. Dashboard: today's sales, profit, cash taken and money owed, with a 30-day sales and profit chart.
@@ -160,6 +170,13 @@ WooCommerce sync, when you turn it on, only talks to WooCommerce on your own sit
 9. Customers track their repair on your website with the ticket code.
 
 == Changelog ==
+
+= 1.6.0 =
+* New: Mobile Shop screens have their own sidebar with your shop's name and logo. Turn it off in Settings to keep the WordPress menu.
+* New: an optional login page with your shop's name, logo, contact details and a clock (off until you turn it on in Settings).
+* New: a redesigned dashboard for managers and cashiers. Cashiers go straight to it when they log in.
+* Fix: receipts, invoices and price stickers no longer print an extra blank page.
+* Fix: wide tables no longer push the page sideways on phones.
 
 = 1.5.1 =
 * Security: cashiers no longer see commission that is a share of profit, because the profit could be worked out from it. Managers still see it under Staff and commission.
@@ -216,6 +233,9 @@ WooCommerce sync, when you turn it on, only talks to WooCommerce on your own sit
 * First release: IMEI stock, point of sale, thermal receipts and A4 invoices, repairs with website tracker, customers, CSV export, item photos and WooCommerce stock and brand sync with one product per model for new phones.
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+A new look: your shop's own sidebar, a redesigned dashboard and an optional branded login page.
 
 = 1.5.1 =
 Security and stock fixes: cashiers can no longer work out profit, returned items cannot be refunded twice, and cashiers can use the shop screens with WooCommerce active.

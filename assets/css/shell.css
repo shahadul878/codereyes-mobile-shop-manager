@@ -1,0 +1,281 @@
+/* Codereyes Mobile Shop Manager — the shop's own sidebar. Uses tokens from admin.css. */
+
+.cmshop-app :is(#adminmenumain, #wpadminbar, #wpfooter) {
+	display: none;
+}
+
+html.wp-toolbar:has(body.cmshop-app) {
+	padding-top: 0;
+}
+
+body.cmshop-app {
+	background: #f3f5f8;
+}
+
+.cmshop-app #wpcontent {
+	margin-inline-start: 248px;
+	padding-inline-start: 0;
+}
+
+.cmshop-app #wpbody-content {
+	box-sizing: border-box;
+	padding: 24px 40px 56px;
+}
+
+.cmshop-app .wrap {
+	max-width: 1440px;
+	margin: 0 auto;
+}
+
+.cmshop-skip:focus {
+	z-index: 100001;
+	top: 8px;
+	left: 8px;
+}
+
+.cmshop-side {
+	display: flex;
+	position: fixed;
+	z-index: 9990;
+	inset-block: 0;
+	inset-inline-start: 0;
+	box-sizing: border-box;
+	flex-direction: column;
+	width: 248px;
+	padding: 20px 14px;
+	overflow-y: auto;
+	background: var(--cmshop-night);
+	color: #c3cddd;
+	font-size: 14px;
+}
+
+.cmshop-side a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.cmshop-side a:focus-visible,
+.cmshop-shell__bar :is(a, button):focus-visible {
+	box-shadow: 0 0 0 2px #2dd4bf;
+	outline: 2px solid transparent;
+}
+
+.cmshop-side__brand {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	padding: 6px 10px 22px;
+	border-radius: 10px;
+	color: #fff;
+	font-size: 16px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+}
+
+.cmshop-side .cmshop-side__brand,
+.cmshop-side__brand:hover {
+	color: #fff;
+}
+
+.cmshop-side__brand img {
+	flex: none;
+	width: 40px;
+	height: 40px;
+	border-radius: 11px;
+	background: #fff;
+	object-fit: contain;
+}
+
+.cmshop-side__mark {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 11px;
+	background: var(--cmshop-accent-strong);
+	font-size: 19px;
+	font-weight: 700;
+}
+
+.cmshop-side nav h2 {
+	margin: 14px 12px 6px;
+	color: #8fa0ba;
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.cmshop-side :is(ul, li) {
+	margin: 0;
+}
+
+.cmshop-side nav a {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	min-height: 40px;
+	margin-bottom: 2px;
+	padding: 0 12px;
+	border-radius: 9px;
+	font-weight: 500;
+	transition: background-color 150ms ease;
+}
+
+.cmshop-side nav .dashicons {
+	color: #8fa0ba;
+}
+
+.cmshop-side nav a:hover {
+	background: rgba(255, 255, 255, 0.07);
+	color: #fff;
+}
+
+.cmshop-side nav a[aria-current="page"] {
+	background: #fff;
+	color: var(--cmshop-ink);
+	font-weight: 600;
+}
+
+.cmshop-side nav a[aria-current="page"] .dashicons {
+	color: var(--cmshop-accent-strong);
+}
+
+.cmshop-side__foot {
+	display: grid;
+	gap: 2px;
+	margin-top: auto;
+	padding-top: 18px;
+	font-size: 13px;
+}
+
+.cmshop-side__foot a {
+	padding: 7px 12px;
+	border-radius: 9px;
+}
+
+.cmshop-side__foot a:hover {
+	background: rgba(255, 255, 255, 0.07);
+	color: #fff;
+}
+
+.cmshop-side .cmshop-side__user {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	color: #fff;
+	font-weight: 600;
+}
+
+.cmshop-side__user img {
+	border-radius: 50%;
+}
+
+/* ---------- Phones and tablets: a bar with a drawer ---------- */
+
+.cmshop-shell__bar {
+	display: none;
+}
+
+@media (max-width: 960px) {
+	.cmshop-app #wpcontent {
+		margin-inline-start: 0;
+	}
+
+	/* WordPress leaves room for its toolbar here */
+	.cmshop-app #wpbody {
+		padding-top: 0;
+	}
+
+	.cmshop-app #wpbody-content {
+		padding: 16px 16px 40px;
+	}
+
+	/* The bar above already has this button */
+	.cmshop-app .cmshop-dayhead .button-primary {
+		display: none;
+	}
+
+	.cmshop-shell__bar {
+		display: flex;
+		position: sticky;
+		z-index: 9980;
+		top: 0;
+		gap: 8px;
+		align-items: center;
+		padding: 8px 12px;
+		background: var(--cmshop-night);
+		color: #fff;
+		font-size: 15px;
+	}
+
+	.cmshop-shell__bar strong {
+		flex: 1;
+		overflow: hidden;
+		font-weight: 600;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.cmshop-shell__toggle {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		border: 0;
+		border-radius: 10px;
+		background: none;
+		color: inherit;
+		cursor: pointer;
+	}
+
+	.cmshop-shell__bar a {
+		display: grid;
+		place-items: center;
+		min-height: 44px;
+		padding: 0 16px;
+		border-radius: 10px;
+		background: var(--cmshop-accent-strong);
+		color: #fff;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.cmshop-side {
+		width: min(300px, 86vw);
+		visibility: hidden;
+		transform: translateX(-100%);
+		transition: transform 220ms var(--cmshop-ease), visibility 220ms;
+	}
+
+	.rtl .cmshop-side {
+		transform: translateX(100%);
+	}
+
+	.cmshop-menu-open .cmshop-side {
+		visibility: visible;
+		box-shadow: 0 0 0 100vmax rgba(14, 24, 48, 0.5);
+		transform: none;
+		/* visible at once, so focus can move in */
+		transition: transform 220ms var(--cmshop-ease);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cmshop-side,
+	.cmshop-menu-open .cmshop-side {
+		transition: none;
+	}
+}
+
+@media print {
+	.cmshop-shell {
+		display: none;
+	}
+
+	.cmshop-app #wpcontent {
+		margin: 0;
+	}
+}

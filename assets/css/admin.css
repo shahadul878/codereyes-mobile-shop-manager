@@ -3,8 +3,18 @@
  * Every rule is scoped to .cmshop-wrap so nothing leaks into other screens.
  */
 
+@font-face {
+	font-family: "Cmshop Geist"; font-weight: 100 900; font-display: swap;
+	src: url("../fonts/geist.woff2") format("woff2");
+}
+
 /* ---------- Tokens ---------- */
-.cmshop-wrap {
+.cmshop-wrap, .cmshop-shell {
+	/* Latin letters and digits; Bengali falls through to the next fonts */
+	font-family: "Cmshop Geist", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--cmshop-night: #0e1830;
+	/* WordPress paints checkboxes, radios and focus rings with this */
+	--wp-admin-theme-color: #0b7d6e;
 	/* Ink, surfaces, lines */
 	--cmshop-ink: #14213d;
 	--cmshop-ink-soft: #3a4a6b;
@@ -29,7 +39,7 @@
 	--cmshop-warn-soft: #fef3c7;
 	--cmshop-danger: #b42318;
 	--cmshop-danger-soft: #fdecea;
-	--cmshop-wa: #128c4a;
+	--cmshop-wa: #0f7d42;
 	--cmshop-wa-strong: #0e6f3a;
 	/* Shape */
 	--cmshop-radius-sm: 8px;
@@ -200,7 +210,7 @@
 .cmshop-wrap input.small-text { width: 80px; padding: 0 8px; }
 
 /* ---------- Cards ---------- */
-.cmshop-wrap .cmshop-card, .cmshop-wrap .cmshop-panel, .cmshop-wrap .cmshop-stat {
+.cmshop-wrap .cmshop-card, .cmshop-wrap .cmshop-panel {
 	position: relative; padding: var(--cmshop-card-pad); border: 1px solid var(--cmshop-line);
 	border-radius: var(--cmshop-radius-lg); background: var(--cmshop-surface); box-shadow: var(--cmshop-shadow-sm);
 }
@@ -212,11 +222,11 @@
 
 .cmshop-wrap :is(.cmshop-card, .cmshop-panel) > h2 ~ h2 { margin-top: var(--cmshop-space-6); }
 
-.cmshop-wrap :where(.cmshop-card, .cmshop-panel, .cmshop-stat, .widefat, .cmshop-online) a:where(:not(.button)) {
+.cmshop-wrap :where(.cmshop-card, .cmshop-panel, .widefat, .cmshop-online) a:where(:not(.button)) {
 	color: var(--cmshop-accent-ink);
 }
 
-.cmshop-wrap :where(.cmshop-card, .cmshop-panel, .cmshop-stat, .widefat, .cmshop-online) a:where(:not(.button)):hover {
+.cmshop-wrap :where(.cmshop-card, .cmshop-panel, .widefat, .cmshop-online) a:where(:not(.button)):hover {
 	color: var(--cmshop-ink);
 }
 
@@ -228,104 +238,8 @@
 	text-align: center;
 }
 
-/* ---------- Dashboard ---------- */
-.cmshop-wrap .cmshop-hero {
-	position: relative; isolation: isolate; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end;
-	justify-content: space-between; margin: 16px 0 var(--cmshop-space-5); padding: 32px 32px 28px;
-	overflow: hidden; border-radius: var(--cmshop-radius-lg);
-	background:
-		radial-gradient(120% 160% at 100% 0%, rgba(15, 157, 138, 0.4) 0%, rgba(15, 157, 138, 0) 55%),
-		linear-gradient(135deg, var(--cmshop-ink) 0%, #1a2c52 55%, #1f3866 100%);
-	box-shadow: var(--cmshop-shadow-md); color: #fff;
-}
-
-/* Dot-grid texture, fading in toward the actions. */
-.cmshop-wrap .cmshop-hero::before {
-	position: absolute; inset: 0; z-index: -1;
-	background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1.5px);
-	background-size: 18px 18px; -webkit-mask-image: linear-gradient(105deg, transparent 35%, #000 100%);
-	mask-image: linear-gradient(105deg, transparent 35%, #000 100%); content: "";
-}
-
-.cmshop-wrap .cmshop-hero h1 {
-	margin: 0; padding: 0; color: #fff; font-size: 30px; font-weight: 700; letter-spacing: -0.02em;
-	line-height: 1.15;
-}
-
-.cmshop-wrap .cmshop-hero__date {
-	display: flex; gap: 8px; align-items: center; margin: 10px 0 0; color: rgba(255, 255, 255, 0.72);
-	font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-}
-
-.cmshop-wrap .cmshop-hero__date::before {
-	width: 8px; height: 8px; border-radius: 50%; background: #2dd4bf;
-	box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.2); content: "";
-}
-
-.cmshop-wrap .cmshop-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.wp-core-ui .cmshop-wrap .cmshop-hero .button { min-height: 44px; padding: 0 20px; }
-.wp-core-ui .cmshop-wrap .cmshop-hero .button:hover { transform: translateY(-1px); }
-
-.wp-core-ui .cmshop-wrap .cmshop-hero .button:not(.button-primary) {
-	border-color: rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.08); box-shadow: none; color: #fff;
-}
-
-.wp-core-ui .cmshop-wrap .cmshop-hero .button:not(.button-primary):is(:hover, :focus) {
-	border-color: rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.16); color: #fff;
-}
-
-.wp-core-ui .cmshop-wrap .cmshop-hero .button-primary { box-shadow: 0 10px 24px -10px rgba(45, 212, 191, 0.9); }
-
-.wp-core-ui .cmshop-wrap .cmshop-hero .button:focus-visible {
-	box-shadow: 0 0 0 2px var(--cmshop-ink), 0 0 0 4px #5eead4;
-}
-
-.cmshop-wrap .cmshop-stats {
-	display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: var(--cmshop-space-4);
-	margin-bottom: var(--cmshop-space-5);
-}
-
-.cmshop-wrap .cmshop-stat { overflow: hidden; padding: 20px 22px; }
-
-.cmshop-wrap .cmshop-stat::before {
-	position: absolute; top: 0; right: 0; left: 0; height: 3px; background: transparent; content: "";
-}
-
-.cmshop-wrap .cmshop-stat h2 {
-	margin: 0 0 10px; color: var(--cmshop-muted); font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em;
-	text-transform: uppercase;
-}
-
-.cmshop-wrap .cmshop-stat__value {
-	margin: 0; color: var(--cmshop-ink); font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums;
-	letter-spacing: -0.02em; line-height: 1.1;
-}
-
-.cmshop-wrap .cmshop-stat__meta { margin: 8px 0 0; color: var(--cmshop-muted); font-size: 12.5px; }
-
-.cmshop-wrap .cmshop-stat--lead {
-	border-color: rgba(15, 157, 138, 0.35);
-	background: linear-gradient(160deg, #fff 30%, var(--cmshop-accent-soft) 100%);
-}
-
-.cmshop-wrap .cmshop-stat--lead::before { background: var(--cmshop-accent); }
-.cmshop-wrap .cmshop-stat--lead h2 { color: var(--cmshop-accent-ink); }
-.cmshop-wrap .cmshop-stat--lead .cmshop-stat__value { font-size: 38px; }
-
-.cmshop-wrap .cmshop-stat--alert {
-	border-color: rgba(180, 83, 9, 0.35);
-	background: linear-gradient(160deg, #fff 30%, var(--cmshop-warn-soft) 100%);
-}
-
-.cmshop-wrap .cmshop-stat--alert::before { background: var(--cmshop-warn); }
-
-.cmshop-wrap .cmshop-stat--alert h2, .cmshop-wrap .cmshop-stat--alert .cmshop-stat__meta a {
-	color: var(--cmshop-warn); font-weight: 600;
-}
-
-.cmshop-wrap .cmshop-columns {
-	display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; align-items: start;
-}
+/* ---------- Panels with lists ---------- */
+.cmshop-wrap > :is(.cmshop-card, .cmshop-panel) + :is(.cmshop-card, .cmshop-panel) { margin-top: 20px; }
 
 /* Recent sales table runs edge to edge inside its panel. */
 .cmshop-wrap .cmshop-panel { overflow: hidden; }
@@ -334,6 +248,9 @@
 	width: calc(100% + 2 * var(--cmshop-card-pad)); margin: 0 calc(-1 * var(--cmshop-card-pad));
 	border-width: 1px 0 0; border-radius: 0; box-shadow: none;
 }
+
+.cmshop-wrap .cmshop-panel > .widefat :is(th, td):first-child { padding-left: var(--cmshop-card-pad); }
+.cmshop-wrap .cmshop-panel > .widefat :is(th, td):last-child { padding-right: var(--cmshop-card-pad); }
 
 .cmshop-wrap .cmshop-panel > .widefat:last-child { margin-bottom: calc(-1 * var(--cmshop-card-pad)); }
 .cmshop-wrap :is(.cmshop-low, .cmshop-queue, .cmshop-history) { margin: 0; }
@@ -445,6 +362,15 @@
 .cmshop-wrap .form-table td { padding: 14px var(--cmshop-card-pad) 14px 12px; }
 .cmshop-wrap .form-table tr + tr > * { border-top: 1px solid var(--cmshop-line); }
 
+.cmshop-logo { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+.cmshop-logo img {
+	width: 56px; height: 56px; border: 1px solid var(--cmshop-line); border-radius: 14px; background: #fff;
+	object-fit: contain;
+}
+
+.wp-core-ui .cmshop-logo [hidden] { display: none; }
+
 /* ---------- Photos ---------- */
 .cmshop-wrap .cmshop-photos {
 	margin-top: var(--cmshop-space-1); padding-top: var(--cmshop-space-4);
@@ -540,8 +466,7 @@
 
 .cmshop-wrap .widefat thead th, .cmshop-wrap .widefat thead td {
 	padding: 12px 14px; border-bottom: 1px solid var(--cmshop-line); background: var(--cmshop-bg);
-	color: var(--cmshop-muted); font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em;
-	text-transform: uppercase;
+	color: var(--cmshop-muted); font-size: 12.5px; font-weight: 500;
 }
 
 .cmshop-wrap .widefat thead :is(th.sortable, th.sorted) { padding: 0; }
@@ -598,8 +523,7 @@
 }
 
 .cmshop-wrap .cmshop-date-range label {
-	color: var(--cmshop-muted); font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
-	text-transform: uppercase;
+	color: var(--cmshop-muted); font-size: 13px; font-weight: 500;
 }
 
 /* ---------- POS ---------- */
@@ -734,9 +658,7 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
-	.cmshop-wrap .cmshop-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-	.cmshop-wrap .cmshop-columns, .cmshop-wrap .cmshop-pos__grid, .cmshop-wrap .cmshop-form-grid {
+	.cmshop-wrap .cmshop-pos__grid, .cmshop-wrap .cmshop-form-grid {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
@@ -749,6 +671,11 @@
 		display: flex; flex-wrap: wrap; gap: var(--cmshop-space-2); float: none; padding: 0;
 	}
 
+	/* Plain tables scroll sideways inside their own frame instead of widening the page */
+	.cmshop-wrap .widefat:not(.wp-list-table, .cmshop-shortcodes) {
+		display: block; position: relative; overflow-x: auto;
+	}
+
 	.cmshop-wrap .tablenav .actions select { float: none; max-width: 100%; margin: 0; }
 	.cmshop-wrap .form-table th { padding: 16px var(--cmshop-card-pad) 4px; }
 	.cmshop-wrap .form-table td { padding: 4px var(--cmshop-card-pad) 16px; }
@@ -758,13 +685,10 @@
 @media (max-width: 600px) {
 	.cmshop-wrap { --cmshop-card-pad: 16px; }
 
-	.cmshop-wrap .cmshop-stats, .cmshop-wrap .cmshop-row, .cmshop-wrap .cmshop-row--3 {
+	.cmshop-wrap .cmshop-row, .cmshop-wrap .cmshop-row--3 {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.cmshop-wrap .cmshop-hero { padding: 22px 20px; }
-	.cmshop-wrap .cmshop-hero h1 { font-size: 24px; }
-	.cmshop-wrap .cmshop-stat--lead .cmshop-stat__value { font-size: 32px; }
 	.cmshop-wrap .cmshop-pos__cart { padding-right: 12px; padding-left: 12px; overflow-x: auto; }
 
 	.cmshop-wrap .cmshop-pos__lines th, .cmshop-wrap .cmshop-pos__lines td {

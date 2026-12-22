@@ -40,7 +40,6 @@ body.cmshop-pos-screen {
 	border-radius: 4px;
 	background: transparent;
 	font-size: 11px;
-	opacity: 0.65;
 }
 
 /* ---------- Top bar ---------- */
@@ -756,6 +755,10 @@ a.cmshop-pos-chip {
 	align-items: center;
 	min-height: 54px;
 	font-size: 15px;
+}
+
+.wp-core-ui .cmshop-wrap .cmshop-pos-actions .dashicons {
+	line-height: 1;
 }
 
 .wp-core-ui .cmshop-wrap .cmshop-pos-payit {

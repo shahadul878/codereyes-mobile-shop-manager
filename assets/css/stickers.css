@@ -135,6 +135,10 @@
 }
 
 @media print {
+	body:has(.cmshop-sticker-sheet) {
+		page: cmshop-stickers;
+	}
+
 	.cmshop-sticker-sheet {
 		page: cmshop-stickers;
 		gap: 0;

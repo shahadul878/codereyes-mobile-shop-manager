@@ -86,7 +86,7 @@ defined( 'ABSPATH' ) || exit;
 
 			<div class="cmshop-pos-pay">
 				<div data-payments></div>
-				<div class="cmshop-pos-quick" data-quick aria-label="<?php esc_attr_e( 'Cash received', 'codereyes-mobile-shop-manager' ); ?>"></div>
+				<div class="cmshop-pos-quick" data-quick role="group" aria-label="<?php esc_attr_e( 'Cash received', 'codereyes-mobile-shop-manager' ); ?>"></div>
 				<div class="cmshop-pos-links">
 					<button type="button" class="button-link cmshop-pos-split" data-action="split"><span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span><?php esc_html_e( 'Split payment', 'codereyes-mobile-shop-manager' ); ?></button>
 					<button type="button" class="button-link cmshop-pos-split" data-action="trade-open"><span class="dashicons dashicons-randomize" aria-hidden="true"></span><?php esc_html_e( 'Trade-in', 'codereyes-mobile-shop-manager' ); ?></button>

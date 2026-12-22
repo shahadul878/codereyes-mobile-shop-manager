@@ -46,6 +46,36 @@ $cmshop_name = static function ( string $key ): string {
 			</tr>
 		</table>
 
+		<h2><?php esc_html_e( 'Your shop\'s look', 'codereyes-mobile-shop-manager' ); ?></h2>
+		<table class="form-table" role="presentation">
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Logo', 'codereyes-mobile-shop-manager' ); ?></th>
+				<td>
+					<div class="cmshop-logo" data-cmshop-logo>
+						<input type="hidden" name="<?php echo esc_attr( $cmshop_name( 'logo_id' ) ); ?>" value="<?php echo esc_attr( (string) (int) $cmshop_s['logo_id'] ); ?>">
+						<img src="<?php echo esc_url( Cmshop_Settings::logo_url() ); ?>" alt="<?php esc_attr_e( 'Shop logo', 'codereyes-mobile-shop-manager' ); ?>"<?php echo '' === Cmshop_Settings::logo_url() ? ' hidden' : ''; ?>>
+						<button type="button" class="button" data-choose><?php esc_html_e( 'Choose logo', 'codereyes-mobile-shop-manager' ); ?></button>
+						<button type="button" class="button cmshop-danger" data-remove<?php echo '' === Cmshop_Settings::logo_url() ? ' hidden' : ''; ?>><?php esc_html_e( 'Remove', 'codereyes-mobile-shop-manager' ); ?></button>
+					</div>
+					<p class="description"><?php esc_html_e( 'Shown in the sidebar and on the login page. Without one, the shop name is used.', 'codereyes-mobile-shop-manager' ); ?></p>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Shop screens', 'codereyes-mobile-shop-manager' ); ?></th>
+				<td>
+					<label><input type="checkbox" name="<?php echo esc_attr( $cmshop_name( 'app_shell' ) ); ?>" value="1" <?php checked( 1, (int) $cmshop_s['app_shell'] ); ?>> <?php esc_html_e( 'Use the shop\'s own sidebar instead of the WordPress menu', 'codereyes-mobile-shop-manager' ); ?></label>
+					<p class="description"><?php esc_html_e( 'On Mobile Shop screens only. The rest of WordPress stays as it is.', 'codereyes-mobile-shop-manager' ); ?></p>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Login page', 'codereyes-mobile-shop-manager' ); ?></th>
+				<td>
+					<label><input type="checkbox" name="<?php echo esc_attr( $cmshop_name( 'login_page' ) ); ?>" value="1" <?php checked( 1, (int) $cmshop_s['login_page'] ); ?>> <?php esc_html_e( 'Show the shop\'s name, logo and contact details on the WordPress login page', 'codereyes-mobile-shop-manager' ); ?></label>
+					<p class="description"><?php esc_html_e( 'Everyone who logs in to this site sees it. It changes how the page looks, not how logging in works.', 'codereyes-mobile-shop-manager' ); ?></p>
+				</td>
+			</tr>
+		</table>
+
 		<h2><?php esc_html_e( 'Receipts and invoices', 'codereyes-mobile-shop-manager' ); ?></h2>
 		<table class="form-table" role="presentation">
 			<tr>
