@@ -18,6 +18,27 @@
 		}
 	} );
 
+	// A double click must not record a payment or purchase twice.
+	document.addEventListener( 'submit', function ( event ) {
+		const form = event.target;
+
+		if ( event.defaultPrevented || 'post' !== form.method || ! form.closest( '.cmshop-wrap' ) ) {
+			return;
+		}
+
+		if ( form.dataset.sent ) {
+			event.preventDefault();
+			return;
+		}
+
+		form.dataset.sent = '1';
+	} );
+
+	// Coming back with the browser's Back button: the form may be sent again.
+	window.addEventListener( 'pageshow', function () {
+		document.querySelectorAll( 'form[data-sent]' ).forEach( ( form ) => delete form.dataset.sent );
+	} );
+
 	// Cash register: add up the note count as it is typed and compare with what should be there.
 	const counter = document.querySelector( '.cmshop-count' );
 

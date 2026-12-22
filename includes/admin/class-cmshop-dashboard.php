@@ -80,6 +80,7 @@ final class Cmshop_Dashboard {
 
 	/**
 	 * A cashier's own day: their sales, commission, shift and the counter queue.
+	 * Profit, and commission worked out from profit, are left out.
 	 *
 	 * @param int $user_id Staff member.
 	 * @return array
@@ -89,16 +90,17 @@ final class Cmshop_Dashboard {
 		$sales   = Cmshop_Plugin::sales();
 		$points  = Cmshop_Commission::rate( (string) Cmshop_Settings::get( 'commission_rate' ) );
 		$base    = (string) Cmshop_Settings::get( 'commission_base' );
-		$mine    = static function ( array $range ) use ( $sales, $user_id, $points, $base ): array {
-			return Cmshop_Commission::report( $sales->by_staff( $range[1], $range[2], $user_id ), $points, $base )['totals'];
+		$shown   = Cmshop_Commission::cashier_sees( $points, $base );
+		$fields  = array_flip( $shown ? array( 'sales', 'total', 'commission' ) : array( 'sales', 'total' ) );
+		$mine    = static function ( array $range ) use ( $sales, $user_id, $points, $base, $fields ): array {
+			return array_intersect_key( Cmshop_Commission::report( $sales->by_staff( $range[1], $range[2], $user_id ), $points, $base )['totals'], $fields );
 		};
 
 		return array(
 			'today'      => $mine( $periods['today'] ),
 			'month'      => $mine( $periods['month'] ),
-			'commission' => $points > 0,
+			'commission' => $shown,
 			'rate'       => Cmshop_Commission::rate_text( $points ),
-			'base'       => $base,
 			'shift'      => Cmshop_Plugin::shifts()->current( $user_id ),
 			'repairs'    => Cmshop_Plugin::repairs()->open_counts(),
 			'dues'       => $sales->dues_summary(),

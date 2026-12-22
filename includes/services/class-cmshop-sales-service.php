@@ -186,7 +186,7 @@ final class Cmshop_Sales_Service {
 	 *
 	 * @param int    $sale_id Sale ID.
 	 * @param string $source  store|online (online skips pushing stock to WooCommerce).
-	 * @return bool False when the sale was not completed.
+	 * @return bool False when the sale was not completed or has returned items.
 	 */
 	public function void( int $sale_id, string $source = Cmshop_Sale_Repository::CHANNEL_STORE ): bool {
 		$item_ids = $this->sales->transaction(
@@ -198,6 +198,12 @@ final class Cmshop_Sales_Service {
 				}
 
 				$lines = $this->sales->lines( $sale_id );
+
+				// Returned items were already refunded and restocked: the rest must be returned too, not voided.
+				if ( array_sum( array_column( $lines, 'returned_qty' ) ) > 0 ) {
+					return null;
+				}
+
 				$items = $this->items->lock( array_column( $lines, 'item_id' ) );
 
 				foreach ( $lines as $line ) {
@@ -407,7 +413,8 @@ final class Cmshop_Sales_Service {
 	}
 
 	/**
-	 * Give back everything still held for a voided sale, method by method.
+	 * Reverse the ledger of a voided sale, method by method, including store
+	 * credit spent and cash paid out on a trade-in.
 	 *
 	 * @param array $sale Sale row.
 	 */
@@ -417,11 +424,24 @@ final class Cmshop_Sales_Service {
 		foreach ( $this->payments->net_by_method( (int) $sale['id'] ) as $method => $amount ) {
 			$cents = Cmshop_Money::to_cents( (string) $amount );
 
-			if ( $cents > 0 ) {
+			if ( 0 !== $cents ) {
 				$entries[] = array(
 					'method' => (string) $method,
 					'amount' => Cmshop_Money::from_cents( -$cents ),
 				);
+			}
+		}
+
+		foreach ( $entries as $entry ) {
+			if ( Cmshop_Returns_Service::STORE_CREDIT !== $entry['method'] ) {
+				continue;
+			}
+
+			$customer = $this->customers->lock( (int) $sale['customer_id'] );
+
+			// A deleted customer has no balance to give it back to.
+			if ( null !== $customer ) {
+				$this->customers->adjust_credit( $customer, -Cmshop_Money::to_cents( $entry['amount'] ) );
 			}
 		}
 

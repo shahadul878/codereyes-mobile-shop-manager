@@ -38,6 +38,12 @@ final class CommissionTest extends TestCase {
 		$this->assertSame( 30000, Cmshop_Commission::amount( 1850055, 300000, 1000, Cmshop_Commission::ON_PROFIT ) );
 	}
 
+	public function test_cashiers_only_see_commission_on_sales(): void {
+		$this->assertTrue( Cmshop_Commission::cashier_sees( 150, Cmshop_Commission::ON_SALES ) );
+		$this->assertFalse( Cmshop_Commission::cashier_sees( 150, Cmshop_Commission::ON_PROFIT ) );
+		$this->assertFalse( Cmshop_Commission::cashier_sees( 0, Cmshop_Commission::ON_SALES ) );
+	}
+
 	public function test_no_commission_on_a_loss(): void {
 		$this->assertSame( 0, Cmshop_Commission::amount( 100000, -5000, 1000, Cmshop_Commission::ON_PROFIT ) );
 		$this->assertSame( 0, Cmshop_Commission::amount( -100000, 0, 1000, Cmshop_Commission::ON_SALES ) );

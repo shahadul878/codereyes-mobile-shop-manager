@@ -15,6 +15,12 @@ defined( 'ABSPATH' ) || exit;
 final class Cmshop_Csv {
 
 	/**
+	 * Escape character for fputcsv(): none. With PHP's default backslash, text
+	 * like \" ends the cell early in Excel and what follows can run as a formula.
+	 */
+	public const ESCAPE = '';
+
+	/**
 	 * Characters that make a spreadsheet treat a cell as a formula.
 	 */
 	private const FORMULA_TRIGGERS = array( '=', '+', '-', '@', "\t", "\r" );

@@ -114,7 +114,7 @@ $cmshop_name = static function ( string $key ): string {
 						<option value="<?php echo esc_attr( Cmshop_Commission::ON_SALES ); ?>" <?php selected( $cmshop_s['commission_base'], Cmshop_Commission::ON_SALES ); ?>><?php esc_html_e( 'sales', 'codereyes-mobile-shop-manager' ); ?></option>
 						<option value="<?php echo esc_attr( Cmshop_Commission::ON_PROFIT ); ?>" <?php selected( $cmshop_s['commission_base'], Cmshop_Commission::ON_PROFIT ); ?>><?php esc_html_e( 'profit', 'codereyes-mobile-shop-manager' ); ?></option>
 					</select>
-					<p class="description"><?php esc_html_e( 'After returns. 0 turns commission off. See it under Mobile Shop → Staff and commission; cashiers see their own on the dashboard.', 'codereyes-mobile-shop-manager' ); ?></p>
+					<p class="description"><?php esc_html_e( 'After returns. 0 turns commission off. See it under Mobile Shop → Staff and commission. Cashiers see their own on the dashboard only when it is a share of sales; a share of profit would reveal your profit.', 'codereyes-mobile-shop-manager' ); ?></p>
 				</td>
 			</tr>
 		</table>

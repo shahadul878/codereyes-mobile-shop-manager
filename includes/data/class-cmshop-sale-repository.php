@@ -302,7 +302,7 @@ final class Cmshop_Sale_Repository extends Cmshop_Repository {
 	public function customer_stats( int $customer_id ): array {
 		$row = $this->db->get_row(
 			$this->db->prepare(
-				'SELECT COUNT(*) AS sales, COALESCE( SUM( total ), 0 ) AS spent, MAX( created_at ) AS last,
+				'SELECT COUNT(*) AS sales, COALESCE( SUM( total - refunded ), 0 ) AS spent, MAX( created_at ) AS last,
 					COALESCE( SUM( GREATEST( total - amount_paid, 0 ) ), 0 ) AS due
 				FROM %i WHERE customer_id = %d AND status = %s',
 				$this->table,

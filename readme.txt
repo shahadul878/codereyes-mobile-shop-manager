@@ -4,7 +4,7 @@ Tags: mobile shop, pos, imei, phone repair, elementor
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,7 +36,7 @@ Codereyes Mobile Shop Manager is a complete back office for mobile phone shops t
 * A full-screen till: a product grid with brand tabs, a colour and storage picker for each model, and scanning by IMEI, barcode or sticker.
 * Keyboard shortcuts (F2 search, F8 pay, F9 hold, Esc close) and held sales to serve the next customer.
 * Split one sale across cash, card, mobile banking (bKash, Nagad, Rocket) and bank transfer, with quick-cash buttons and the change worked out.
-* Trade-ins: take the customer's old phone as part payment. It is checked, valued and added to stock as a used phone.
+* Trade-ins: take the customer's old phone as part payment. It is checked, valued and added to stock as a used phone, kept off sale (Reserved) until a manager sets its selling price.
 * Sell on credit or in installments (weekly or monthly). Dues shows who owes what, what is overdue, and lets you collect against the oldest sale first.
 * Returns and exchanges: refund in cash or as store credit, with stock put back.
 * Print a thermal receipt (80 mm or 58 mm roll) or a full A4 invoice for any sale, or send the receipt on WhatsApp.
@@ -53,8 +53,8 @@ Codereyes Mobile Shop Manager is a complete back office for mobile phone shops t
 
 **Staff**
 
-* The "Shop Cashier" role sells, takes repairs, collects dues and runs their own cash register, but never sees cost prices, profit, suppliers or other people's takings, and cannot void, refund or change stock.
-* Staff commission as a percentage of sales or of profit, with a report per person and each cashier's own figure on their dashboard.
+* The "Shop Cashier" role sells, takes repairs, collects dues and runs their own cash register, but never sees cost prices, profit, suppliers, sales reports or other people's cash registers, and cannot void, refund or change stock.
+* Staff commission as a percentage of sales or of profit, with a report per person. Cashiers see their own figure on their dashboard when it is a percentage of sales.
 
 **Repairs**
 
@@ -129,7 +129,7 @@ No. Photos are only sent when the stock item has them. A product whose stock ite
 
 = Do cashiers see my cost prices and profit? =
 
-No. The Shop Cashier role never sees cost prices, profit, suppliers or the shop's total takings. Cashiers see their own sales and commission.
+No. The Shop Cashier role never sees cost prices, profit, suppliers or sales reports. Cashiers can look up past sales to help customers, and see their own sales total and commission. If you pay commission on profit, only managers see the amount, because it would reveal the profit.
 
 = Does WhatsApp sending cost anything? =
 
@@ -160,6 +160,21 @@ WooCommerce sync, when you turn it on, only talks to WooCommerce on your own sit
 9. Customers track their repair on your website with the ticket code.
 
 == Changelog ==
+
+= 1.5.1 =
+* Security: cashiers no longer see commission that is a share of profit, because the profit could be worked out from it. Managers still see it under Staff and commission.
+* Security: cashiers can no longer sort the sales list by profit through the page address.
+* Security: text typed into the online repair booking form can no longer run as a formula when a CSV export is opened in Excel.
+* Security: the booking confirmation email no longer repeats what was typed into the form.
+* Changed: a traded-in phone is added to stock as Reserved, so its trade-in value is not shown as a price on your website. Set the selling price and change the status to In stock to sell it.
+* Fixed: cashiers can open the shop screens when WooCommerce is active.
+* Fixed: a sale with returned items can no longer be voided, which refunded and restocked those items twice. Return the remaining items instead.
+* Fixed: voiding a sale gives back the store credit that paid for it.
+* Fixed: a website order whose sale was voided or returned at the counter is not recorded again when the order is marked completed.
+* Fixed: website orders with an unusual billing phone number are taken off shop stock.
+* Fixed: returning items one at a time never refunds more than was paid, and a customer's total spent leaves out returns.
+* Fixed: pressing F8 or F9 while typing a price uses the new price, and resuming a held sale no longer replaces the current one without asking.
+* Fixed: double-clicking a save button no longer records a payment or purchase twice.
 
 = 1.5.0 =
 * Renamed to Codereyes Mobile Shop Manager. The slug and text domain are now codereyes-mobile-shop-manager and the main file is codereyes-mobile-shop-manager.php. Your data and settings stay as they are.
@@ -201,6 +216,9 @@ WooCommerce sync, when you turn it on, only talks to WooCommerce on your own sit
 * First release: IMEI stock, point of sale, thermal receipts and A4 invoices, repairs with website tracker, customers, CSV export, item photos and WooCommerce stock and brand sync with one product per model for new phones.
 
 == Upgrade Notice ==
+
+= 1.5.1 =
+Security and stock fixes: cashiers can no longer work out profit, returned items cannot be refunded twice, and cashiers can use the shop screens with WooCommerce active.
 
 = 1.5.0 =
 The plugin is now called Codereyes Mobile Shop Manager. Reactivate it after updating and re-insert any of its blocks on your pages. Shortcodes, Elementor widgets and your data are unchanged.

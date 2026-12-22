@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Codereyes Mobile Shop Manager 1.5.0\n"
+"Project-Id-Version: Codereyes Mobile Shop Manager 1.5.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/codereyes-mobile-shop-manager\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T12:37:28+00:00\n"
+"POT-Creation-Date: 2026-12-22T20:22:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: codereyes-mobile-shop-manager\n"
@@ -168,24 +168,24 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: includes/admin/class-cmshop-dashboard.php:119
+#: includes/admin/class-cmshop-dashboard.php:121
 msgid "Today"
 msgstr ""
 
-#: includes/admin/class-cmshop-dashboard.php:120
+#: includes/admin/class-cmshop-dashboard.php:122
 msgid "Last 7 days"
 msgstr ""
 
-#: includes/admin/class-cmshop-dashboard.php:121
+#: includes/admin/class-cmshop-dashboard.php:123
 msgid "This month"
 msgstr ""
 
-#: includes/admin/class-cmshop-dashboard.php:122
+#: includes/admin/class-cmshop-dashboard.php:124
 msgid "Last month"
 msgstr ""
 
 #. translators: %d: repairs ready to collect.
-#: includes/admin/class-cmshop-dashboard.php:145
+#: includes/admin/class-cmshop-dashboard.php:147
 #, php-format
 msgid "%d repair is ready: call the customer"
 msgid_plural "%d repairs are ready: call the customers"
@@ -193,7 +193,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: repairs booked on the website.
-#: includes/admin/class-cmshop-dashboard.php:155
+#: includes/admin/class-cmshop-dashboard.php:157
 #, php-format
 msgid "%d repair booked online: confirm with the customer"
 msgid_plural "%d repairs booked online: confirm with the customers"
@@ -201,7 +201,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: overdue repairs.
-#: includes/admin/class-cmshop-dashboard.php:165
+#: includes/admin/class-cmshop-dashboard.php:167
 #, php-format
 msgid "%d repair is past its promised date"
 msgid_plural "%d repairs are past their promised date"
@@ -209,7 +209,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: accessories running low.
-#: includes/admin/class-cmshop-dashboard.php:175
+#: includes/admin/class-cmshop-dashboard.php:177
 #, php-format
 msgid "Reorder %d accessory that is running low"
 msgid_plural "Reorder %d accessories that are running low"
@@ -217,7 +217,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: amount owed, 2: number of unpaid sales.
-#: includes/admin/class-cmshop-dashboard.php:185
+#: includes/admin/class-cmshop-dashboard.php:187
 #, php-format
 msgid "Collect %1$s owed on %2$d sale"
 msgid_plural "Collect %1$s owed on %2$d sales"
@@ -225,24 +225,24 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: amount owed to suppliers.
-#: includes/admin/class-cmshop-dashboard.php:197
+#: includes/admin/class-cmshop-dashboard.php:199
 #, php-format
 msgid "You owe suppliers %s"
 msgstr ""
 
-#: includes/admin/class-cmshop-dashboard.php:205
+#: includes/admin/class-cmshop-dashboard.php:207
 msgid "Count the cash drawer before closing"
 msgstr ""
 
-#: includes/admin/class-cmshop-export.php:77
+#: includes/admin/class-cmshop-export.php:71
 msgid "You do not have permission to export."
 msgstr ""
 
-#: includes/admin/class-cmshop-export.php:87
+#: includes/admin/class-cmshop-export.php:81
 msgid "Unknown export."
 msgstr ""
 
-#: includes/admin/class-cmshop-export.php:99
+#: includes/admin/class-cmshop-export.php:93
 msgid "The export could not be started."
 msgstr ""
 
@@ -348,12 +348,12 @@ msgid "Product"
 msgstr ""
 
 #. translators: %s: filter name, e.g. Status.
-#: includes/admin/class-cmshop-list-table.php:153
+#: includes/admin/class-cmshop-list-table.php:166
 #, php-format
 msgid "All: %s"
 msgstr ""
 
-#: includes/admin/class-cmshop-list-table.php:162
+#: includes/admin/class-cmshop-list-table.php:175
 msgid "Filter"
 msgstr ""
 
@@ -384,7 +384,7 @@ msgstr ""
 
 #: includes/admin/class-cmshop-repairs-table.php:29
 #: views/admin/dues-customer.php:23
-#: views/admin/sale-view.php:145
+#: views/admin/sale-view.php:149
 msgid "Due"
 msgstr ""
 
@@ -440,7 +440,7 @@ msgstr ""
 #: views/admin/pos.php:82
 #: views/admin/purchase-form.php:148
 #: views/admin/purchase-view.php:49
-#: views/admin/sale-view.php:48
+#: views/admin/sale-view.php:49
 #: views/admin/staff.php:59
 #: views/admin/supplier-view.php:95
 msgid "Total"
@@ -553,7 +553,7 @@ msgid "Sale voided. Its items are back in stock."
 msgstr ""
 
 #: includes/admin/class-cmshop-view.php:246
-msgid "Only completed sales can be voided."
+msgid "Only completed sales without returned items can be voided. Use \"Return items\" for the rest."
 msgstr ""
 
 #: includes/admin/class-cmshop-view.php:247
@@ -728,7 +728,7 @@ msgid "Thermal receipt"
 msgstr ""
 
 #: includes/core/class-cmshop-invoice-format.php:30
-#: views/admin/pos.php:174
+#: views/admin/pos.php:175
 msgid "A4 invoice"
 msgstr ""
 
@@ -780,19 +780,19 @@ msgstr ""
 msgid "Standard"
 msgstr ""
 
-#: includes/core/class-cmshop-payments.php:44
+#: includes/core/class-cmshop-payments.php:45
 msgid "Use at most 5 payment methods in one sale."
 msgstr ""
 
-#: includes/core/class-cmshop-payments.php:54
+#: includes/core/class-cmshop-payments.php:55
 msgid "Card, mobile banking and bank payments can't be more than the total. Give change in cash only."
 msgstr ""
 
-#: includes/core/class-cmshop-payments.php:125
+#: includes/core/class-cmshop-payments.php:126
 msgid "A payment amount is not valid."
 msgstr ""
 
-#: includes/core/class-cmshop-payments.php:129
+#: includes/core/class-cmshop-payments.php:130
 msgid "Choose a payment method for each amount."
 msgstr ""
 
@@ -892,16 +892,16 @@ msgstr ""
 msgid "Cancelled"
 msgstr ""
 
-#: includes/core/class-cmshop-returns.php:37
+#: includes/core/class-cmshop-returns.php:36
 msgid "Choose at least one item to return."
 msgstr ""
 
-#: includes/core/class-cmshop-returns.php:44
+#: includes/core/class-cmshop-returns.php:43
 msgid "That item is not on this sale."
 msgstr ""
 
 #. translators: %d: quantity that can still be returned.
-#: includes/core/class-cmshop-returns.php:51
+#: includes/core/class-cmshop-returns.php:50
 #, php-format
 msgid "Only %d of that item can still be returned."
 msgstr ""
@@ -932,7 +932,7 @@ msgid "Enter the customer name."
 msgstr ""
 
 #: includes/core/class-cmshop-validator.php:88
-#: includes/core/class-cmshop-validator.php:176
+#: includes/core/class-cmshop-validator.php:180
 msgid "Enter the phone brand and model."
 msgstr ""
 
@@ -960,36 +960,36 @@ msgstr ""
 msgid "Seller showed ID"
 msgstr ""
 
-#: includes/core/class-cmshop-validator.php:145
+#: includes/core/class-cmshop-validator.php:149
 msgid "A traded-in phone is used: choose its condition."
 msgstr ""
 
-#: includes/core/class-cmshop-validator.php:149
+#: includes/core/class-cmshop-validator.php:153
 #: assets/js/pos.js:421
 msgid "Enter what you are giving for the phone."
 msgstr ""
 
-#: includes/core/class-cmshop-validator.php:173
+#: includes/core/class-cmshop-validator.php:177
 msgid "Enter your name."
 msgstr ""
 
-#: includes/core/class-cmshop-validator.php:178
+#: includes/core/class-cmshop-validator.php:182
 msgid "Tell us what is wrong with the phone."
 msgstr ""
 
-#: includes/core/class-cmshop-validator.php:196
+#: includes/core/class-cmshop-validator.php:200
 msgid "Enter the brand, e.g. Samsung."
 msgstr ""
 
-#: includes/core/class-cmshop-validator.php:197
+#: includes/core/class-cmshop-validator.php:201
 msgid "Enter the model, e.g. Galaxy A15."
 msgstr ""
 
-#: includes/core/class-cmshop-validator.php:205
+#: includes/core/class-cmshop-validator.php:209
 msgid "IMEI 2 must be different from IMEI 1."
 msgstr ""
 
-#: includes/core/class-cmshop-validator.php:228
+#: includes/core/class-cmshop-validator.php:232
 msgid "Enter the accessory name, e.g. 20W USB-C charger."
 msgstr ""
 
@@ -1116,20 +1116,12 @@ msgstr ""
 msgid "Your repair booking with %1$s: %2$s"
 msgstr ""
 
-#. translators: %s: customer name.
 #: includes/frontend/class-cmshop-repair-request.php:264
-#, php-format
-msgid "Hello %s,"
-msgstr ""
-
-#. translators: %s: phone model.
-#: includes/frontend/class-cmshop-repair-request.php:267
-#, php-format
-msgid "We have your repair booking for your %s."
+msgid "We have your repair booking."
 msgstr ""
 
 #. translators: %s: ticket code.
-#: includes/frontend/class-cmshop-repair-request.php:269
+#: includes/frontend/class-cmshop-repair-request.php:266
 #, php-format
 msgid "Your ticket number is %s. Bring the phone to the shop and quote this number. You can check progress on our website with the ticket number and the last 4 digits of your phone number."
 msgstr ""
@@ -1443,48 +1435,48 @@ msgid "Store credit needs a customer on the sale."
 msgstr ""
 
 #: includes/services/class-cmshop-sales-service.php:119
-#: assets/js/pos.js:483
+#: assets/js/pos.js:493
 msgid "Add the customer's phone number to sell on credit."
 msgstr ""
 
-#: includes/services/class-cmshop-sales-service.php:241
+#: includes/services/class-cmshop-sales-service.php:247
 #: views/admin/invoice/a4.php:43
 #: views/admin/pos.php:62
 msgid "Walk-in customer"
 msgstr ""
 
-#: includes/services/class-cmshop-sales-service.php:245
+#: includes/services/class-cmshop-sales-service.php:251
 msgid "The customer phone number should have 6 to 15 digits."
 msgstr ""
 
-#: includes/services/class-cmshop-sales-service.php:308
+#: includes/services/class-cmshop-sales-service.php:314
 msgid "The customer doesn't have that much store credit."
 msgstr ""
 
-#: includes/services/class-cmshop-sales-service.php:323
+#: includes/services/class-cmshop-sales-service.php:329
 msgid "Take at most 3 phones in trade on one sale."
 msgstr ""
 
 #. translators: %s: the phone traded in, the customer it came from, or what is wrong with it.
-#: includes/services/class-cmshop-sales-service.php:334
-#: includes/services/class-cmshop-sales-service.php:399
+#: includes/services/class-cmshop-sales-service.php:340
+#: includes/services/class-cmshop-sales-service.php:405
 #: assets/js/pos.js:161
 #, php-format,js-format
 msgid "Trade-in: %s"
 msgstr ""
 
-#: includes/services/class-cmshop-sales-service.php:342
+#: includes/services/class-cmshop-sales-service.php:348
 msgid "Trade-in: the same IMEI was entered twice."
 msgstr ""
 
 #. translators: %s: IMEI.
-#: includes/services/class-cmshop-sales-service.php:384
+#: includes/services/class-cmshop-sales-service.php:390
 #, php-format
 msgid "Trade-in: IMEI %s is already in your stock."
 msgstr ""
 
 #. translators: 1: invoice number, 2: checks done.
-#: includes/services/class-cmshop-sales-service.php:401
+#: includes/services/class-cmshop-sales-service.php:407
 #, php-format
 msgid "Taken in trade on %1$s. Checked: %2$s"
 msgstr ""
@@ -1541,33 +1533,37 @@ msgid "Colour"
 msgstr ""
 
 #. translators: %d: WooCommerce order number.
-#: includes/woo/class-cmshop-woo-orders.php:133
+#: includes/woo/class-cmshop-woo-orders.php:137
 #, php-format
 msgid "Website order #%d"
 msgstr ""
 
 #. translators: %s: invoice number.
-#: includes/woo/class-cmshop-woo-orders.php:139
+#: includes/woo/class-cmshop-woo-orders.php:143
 #, php-format
 msgid "Mobile Shop: recorded as sale %s and removed from shop stock."
 msgstr ""
 
 #. translators: %s: reason.
-#: includes/woo/class-cmshop-woo-orders.php:144
+#: includes/woo/class-cmshop-woo-orders.php:148
 #, php-format
 msgid "Mobile Shop: could not take this order from shop stock — %s Check the stock before shipping."
 msgstr ""
 
-#: includes/woo/class-cmshop-woo-orders.php:148
+#: includes/woo/class-cmshop-woo-orders.php:152
 msgid "Mobile Shop: a database error stopped this order being recorded. Record it at the counter."
 msgstr ""
 
-#: includes/woo/class-cmshop-woo-orders.php:164
+#: includes/woo/class-cmshop-woo-orders.php:173
 msgid "Mobile Shop: sale voided and items returned to shop stock."
 msgstr ""
 
+#: includes/woo/class-cmshop-woo-orders.php:174
+msgid "Mobile Shop: some items of this sale were already returned at the counter. Return the rest from the sale to put them back in stock."
+msgstr ""
+
 #. translators: 1: phones in stock, 2: product and option, e.g. "Galaxy A15 - Black, 128GB".
-#: includes/woo/class-cmshop-woo-orders.php:230
+#: includes/woo/class-cmshop-woo-orders.php:240
 #, php-format
 msgid "only %1$d of %2$s left in the shop."
 msgstr ""
@@ -1632,8 +1628,8 @@ msgstr ""
 #: views/admin/dashboard-staff.php:32
 #: views/admin/dashboard.php:32
 #: views/admin/list.php:30
-#: views/admin/pos.php:176
-#: views/admin/sale-view.php:97
+#: views/admin/pos.php:177
+#: views/admin/sale-view.php:101
 msgid "New sale"
 msgstr ""
 
@@ -1666,40 +1662,34 @@ msgid "My commission this month"
 msgstr ""
 
 #. translators: %s: commission percentage.
-#: views/admin/dashboard-staff.php:67
-#, php-format
-msgid "%s%% of the profit on your sales"
-msgstr ""
-
-#. translators: %s: commission percentage.
-#: views/admin/dashboard-staff.php:69
+#: views/admin/dashboard-staff.php:65
 #, php-format
 msgid "%s%% of your sales"
 msgstr ""
 
-#: views/admin/dashboard-staff.php:76
+#: views/admin/dashboard-staff.php:71
 msgid "My cash register"
 msgstr ""
 
-#: views/admin/dashboard-staff.php:79
+#: views/admin/dashboard-staff.php:74
 #: views/admin/shifts.php:42
 msgid "Open shift"
 msgstr ""
 
-#: views/admin/dashboard-staff.php:82
+#: views/admin/dashboard-staff.php:77
 msgid "Count the float before your first sale."
 msgstr ""
 
-#: views/admin/dashboard-staff.php:82
+#: views/admin/dashboard-staff.php:77
 msgid "Cash that should be in your drawer"
 msgstr ""
 
-#: views/admin/dashboard-staff.php:87
+#: views/admin/dashboard-staff.php:82
 msgid "At the counter"
 msgstr ""
 
 #. translators: %d: repairs ready to collect.
-#: views/admin/dashboard-staff.php:95
+#: views/admin/dashboard-staff.php:90
 #, php-format
 msgid "%d repair ready to collect: tell the customer"
 msgid_plural "%d repairs ready to collect: tell the customers"
@@ -1707,14 +1697,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: customers who owe money.
-#: views/admin/dashboard-staff.php:106
+#: views/admin/dashboard-staff.php:101
 #, php-format
 msgid "%d customer owes money: remind or collect"
 msgid_plural "%d customers owe money: remind or collect"
 msgstr[0] ""
 msgstr[1] ""
 
-#: views/admin/dashboard-staff.php:113
+#: views/admin/dashboard-staff.php:108
 msgid "Count the cash drawer before you leave"
 msgstr ""
 
@@ -1856,8 +1846,8 @@ msgstr ""
 
 #: views/admin/dues-customer.php:21
 #: views/admin/sale-return.php:40
-#: views/admin/sale-view.php:74
-#: views/admin/sale-view.php:145
+#: views/admin/sale-view.php:75
+#: views/admin/sale-view.php:149
 #: views/admin/supplier-view.php:96
 #: views/admin/supplier-view.php:118
 msgid "Paid"
@@ -1930,7 +1920,7 @@ msgstr ""
 
 #: views/admin/dues-customer.php:118
 #: views/admin/dues.php:48
-#: views/admin/sale-view.php:145
+#: views/admin/sale-view.php:149
 msgid "Overdue"
 msgstr ""
 
@@ -2341,7 +2331,7 @@ msgstr ""
 
 #: views/admin/pos.php:74
 #: views/admin/pos.php:81
-#: views/admin/sale-view.php:45
+#: views/admin/sale-view.php:46
 msgid "Discount"
 msgstr ""
 
@@ -2350,7 +2340,7 @@ msgid "Note on receipt"
 msgstr ""
 
 #: views/admin/pos.php:80
-#: views/admin/sale-view.php:41
+#: views/admin/sale-view.php:42
 msgid "Subtotal"
 msgstr ""
 
@@ -2416,21 +2406,25 @@ msgstr ""
 msgid "Checked"
 msgstr ""
 
-#: views/admin/pos.php:163
+#: views/admin/pos.php:162
+msgid "The phone goes into stock as \"Reserved\" until a manager sets its selling price."
+msgstr ""
+
+#: views/admin/pos.php:164
 msgid "Add trade-in"
 msgstr ""
 
-#: views/admin/pos.php:170
+#: views/admin/pos.php:171
 msgid "Sale complete"
 msgstr ""
 
-#: views/admin/pos.php:173
-#: views/admin/sale-view.php:120
+#: views/admin/pos.php:174
+#: views/admin/sale-view.php:124
 msgid "Print receipt"
 msgstr ""
 
-#: views/admin/pos.php:175
-#: views/admin/sale-view.php:123
+#: views/admin/pos.php:176
+#: views/admin/sale-view.php:127
 msgid "Send on WhatsApp"
 msgstr ""
 
@@ -2529,7 +2523,7 @@ msgstr ""
 #: views/admin/purchase-form.php:140
 #: views/admin/purchase-view.php:57
 #: assets/js/pos.js:193
-#: assets/js/pos.js:516
+#: assets/js/pos.js:526
 msgid "Paid in full"
 msgstr ""
 
@@ -2787,71 +2781,75 @@ msgid "Record return"
 msgstr ""
 
 #. translators: 1: item, 2: quantity returned.
-#: views/admin/sale-view.php:26
+#: views/admin/sale-view.php:27
 #, php-format
 msgid "%1$s (returned: %2$d)"
 msgstr ""
 
 #. translators: %s: payment method, e.g. "bKash (TRX123)".
-#: views/admin/sale-view.php:68
+#: views/admin/sale-view.php:69
 #, php-format
 msgid "Paid · %s"
 msgstr ""
 
-#: views/admin/sale-view.php:78
+#: views/admin/sale-view.php:79
 msgid "Refunded"
 msgstr ""
 
-#: views/admin/sale-view.php:82
+#: views/admin/sale-view.php:83
 msgid "Balance due"
 msgstr ""
 
-#: views/admin/sale-view.php:84
+#: views/admin/sale-view.php:85
 msgid "Change"
 msgstr ""
 
+#: views/admin/sale-view.php:89
+msgid "Void this sale and put its items back in stock? Give the customer their traded-in phone back and delete it from Stock."
+msgstr ""
+
+#: views/admin/sale-view.php:90
+msgid "Void this sale and put its items back in stock?"
+msgstr ""
+
 #. translators: %s: invoice number.
-#: views/admin/sale-view.php:94
+#: views/admin/sale-view.php:98
 #, php-format
 msgid "Sale %s"
 msgstr ""
 
-#: views/admin/sale-view.php:99
+#: views/admin/sale-view.php:103
 msgid "Return items"
 msgstr ""
 
-#: views/admin/sale-view.php:102
-msgid "Void this sale and put its items back in stock?"
-msgstr ""
-
-#: views/admin/sale-view.php:102
+#: views/admin/sale-view.php:106
 msgid "Void / return"
 msgstr ""
 
-#: views/admin/sale-view.php:108
+#: views/admin/sale-view.php:112
 msgid "From website order"
 msgstr ""
 
-#: views/admin/sale-view.php:114
+#: views/admin/sale-view.php:118
 msgid "Print format"
 msgstr ""
 
-#: views/admin/sale-view.php:120
+#: views/admin/sale-view.php:124
 msgid "Print invoice"
 msgstr ""
 
 #. translators: %s: amount still owed.
-#: views/admin/sale-view.php:136
+#: views/admin/sale-view.php:140
 #, php-format
 msgid "Still owed: %s"
 msgstr ""
 
-#: views/admin/sale-view.php:151
+#: views/admin/sale-view.php:155
 msgid "Collect payment"
 msgstr ""
 
 #. translators: 1: cost, 2: profit.
-#: views/admin/sale-view.php:160
+#: views/admin/sale-view.php:164
 #, php-format
 msgid "Cost %1$s · Profit %2$s (not printed)"
 msgstr ""
@@ -2960,7 +2958,7 @@ msgid "profit"
 msgstr ""
 
 #: views/admin/settings.php:117
-msgid "After returns. 0 turns commission off. See it under Mobile Shop → Staff and commission; cashiers see their own on the dashboard."
+msgid "After returns. 0 turns commission off. See it under Mobile Shop → Staff and commission. Cashiers see their own on the dashboard only when it is a share of sales; a share of profit would reveal your profit."
 msgstr ""
 
 #: views/admin/settings.php:122
@@ -3242,7 +3240,7 @@ msgid "Cashiers"
 msgstr ""
 
 #: views/admin/staff.php:87
-msgid "Give counter staff the \"Shop Cashier\" role (Users → Add New). Cashiers can sell, take repairs, collect dues and run their own cash register. They never see cost prices, profit, suppliers or other people's takings, and cannot void sales, refund, or change stock."
+msgid "Give counter staff the \"Shop Cashier\" role (Users → Add New). Cashiers can sell, take repairs, collect dues and run their own cash register. They can look up past sales, but never see cost prices, profit, suppliers, sales reports or other people's cash registers, and cannot void sales, refund, or change stock."
 msgstr ""
 
 #: views/admin/staff.php:89
@@ -3770,22 +3768,30 @@ msgstr ""
 msgid "Sale at %s"
 msgstr ""
 
-#: assets/js/pos.js:470
+#: assets/js/pos.js:459
+msgid "The stock list has not loaded. Reload the page and try again."
+msgstr ""
+
+#: assets/js/pos.js:463
+msgid "Replace the sale you are working on? Hold it first to keep it."
+msgstr ""
+
+#: assets/js/pos.js:480
 msgid "Some items were sold meanwhile and were left out."
 msgstr ""
 
-#: assets/js/pos.js:478
+#: assets/js/pos.js:488
 msgid "Add items to the sale first."
 msgstr ""
 
 #. translators: %s: change.
-#: assets/js/pos.js:515
+#: assets/js/pos.js:525
 #, js-format
 msgid "Give change: %s"
 msgstr ""
 
 #. translators: %s: amount owed.
-#: assets/js/pos.js:516
+#: assets/js/pos.js:526
 #, js-format
 msgid "%s added to the customer's account"
 msgstr ""

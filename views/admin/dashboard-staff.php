@@ -61,13 +61,8 @@ $cmshop_shift = $cmshop['shift'];
 				<p class="cmshop-kpi__value"><?php echo esc_html( $cmshop_money( $cmshop['month']['commission'] ) ); ?></p>
 				<p class="cmshop-kpi__meta">
 					<?php
-					echo esc_html(
-						Cmshop_Commission::ON_PROFIT === $cmshop['base']
-							/* translators: %s: commission percentage. */
-							? sprintf( __( '%s%% of the profit on your sales', 'codereyes-mobile-shop-manager' ), $cmshop['rate'] )
-							/* translators: %s: commission percentage. */
-							: sprintf( __( '%s%% of your sales', 'codereyes-mobile-shop-manager' ), $cmshop['rate'] )
-					);
+					/* translators: %s: commission percentage. */
+					echo esc_html( sprintf( __( '%s%% of your sales', 'codereyes-mobile-shop-manager' ), $cmshop['rate'] ) );
 					?>
 				</p>
 			</section>

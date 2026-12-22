@@ -64,6 +64,18 @@ final class Cmshop_Commission {
 	}
 
 	/**
+	 * Whether a cashier may see their own commission. A share of profit would
+	 * give the profit away: commission divided by the rate.
+	 *
+	 * @param int    $points Rate in basis points.
+	 * @param string $base   ON_SALES or ON_PROFIT.
+	 * @return bool
+	 */
+	public static function cashier_sees( int $points, string $base ): bool {
+		return $points > 0 && self::ON_SALES === $base;
+	}
+
+	/**
 	 * Report rows (best seller first) and totals.
 	 *
 	 * @param array[] $rows   Rows of user_id (0 = website), sales (count), total, profit (amounts).

@@ -82,8 +82,6 @@ final class Cmshop_Woo_Orders {
 	 * @param string $to       New status.
 	 */
 	public function on_status_changed( $order_id, $from, $to ): void {
-		unset( $from );
-
 		if ( ! Cmshop_Settings::woo_enabled() ) {
 			return;
 		}
@@ -95,7 +93,7 @@ final class Cmshop_Woo_Orders {
 		}
 
 		if ( in_array( $to, self::PAID, true ) ) {
-			$this->record( $order );
+			$this->record( $order, (string) $from );
 		} elseif ( in_array( $to, self::UNDONE, true ) ) {
 			$this->undo( $order );
 		}
@@ -105,13 +103,19 @@ final class Cmshop_Woo_Orders {
 	 * Record the order once.
 	 *
 	 * @param WC_Order $order Order.
+	 * @param string   $from  Status it had before.
 	 */
-	private function record( WC_Order $order ): void {
+	private function record( WC_Order $order, string $from ): void {
 		$existing = $this->sales->find_by_order( (int) $order->get_id() );
 
-		if ( null !== $existing && Cmshop_Sale_Repository::STATUS_COMPLETED === $existing['status'] ) {
+		// A sale voided or returned at the counter stays that way when a paid order is
+		// only marked completed; an order cancelled and then paid again is a new sale.
+		if ( null !== $existing && ( Cmshop_Sale_Repository::STATUS_COMPLETED === $existing['status'] || in_array( $from, self::PAID, true ) ) ) {
 			return;
 		}
+
+		// An unusual phone number must not stop the stock being taken.
+		$phone = Cmshop_Phone_Number::normalize( (string) $order->get_billing_phone() );
 
 		try {
 			$lines = $this->lines( $order );
@@ -124,7 +128,7 @@ final class Cmshop_Woo_Orders {
 				array(
 					'lines'          => $lines,
 					'customer_name'  => trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() ),
-					'customer_phone' => Cmshop_Phone_Number::normalize( (string) $order->get_billing_phone() ),
+					'customer_phone' => Cmshop_Phone_Number::is_valid( $phone ) ? $phone : '',
 					'customer_email' => (string) $order->get_billing_email(),
 					'payment_method' => 'online',
 					'channel'        => Cmshop_Sale_Repository::CHANNEL_ONLINE,
@@ -160,9 +164,15 @@ final class Cmshop_Woo_Orders {
 		// Push shop stock back to the website: WooCommerce restocks a cancelled
 		// order itself but not a refunded or failed one. Stock is set to the
 		// shop's count, so a cancelled order is not counted twice.
-		if ( null !== $sale && $this->service->void( (int) $sale['id'], Cmshop_Sale_Repository::CHANNEL_STORE ) ) {
-			$order->add_order_note( __( 'Mobile Shop: sale voided and items returned to shop stock.', 'codereyes-mobile-shop-manager' ) );
+		if ( null === $sale || Cmshop_Sale_Repository::STATUS_COMPLETED !== $sale['status'] ) {
+			return;
 		}
+
+		$order->add_order_note(
+			$this->service->void( (int) $sale['id'], Cmshop_Sale_Repository::CHANNEL_STORE )
+				? __( 'Mobile Shop: sale voided and items returned to shop stock.', 'codereyes-mobile-shop-manager' )
+				: __( 'Mobile Shop: some items of this sale were already returned at the counter. Return the rest from the sale to put them back in stock.', 'codereyes-mobile-shop-manager' )
+		);
 	}
 
 	/**

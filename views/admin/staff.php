@@ -84,7 +84,7 @@ $cmshop_money  = static function ( int $cents ): string {
 
 	<section class="cmshop-card">
 		<h2><?php esc_html_e( 'Cashiers', 'codereyes-mobile-shop-manager' ); ?></h2>
-		<p><?php esc_html_e( 'Give counter staff the "Shop Cashier" role (Users → Add New). Cashiers can sell, take repairs, collect dues and run their own cash register. They never see cost prices, profit, suppliers or other people\'s takings, and cannot void sales, refund, or change stock.', 'codereyes-mobile-shop-manager' ); ?></p>
+		<p><?php esc_html_e( 'Give counter staff the "Shop Cashier" role (Users → Add New). Cashiers can sell, take repairs, collect dues and run their own cash register. They can look up past sales, but never see cost prices, profit, suppliers, sales reports or other people\'s cash registers, and cannot void sales, refund, or change stock.', 'codereyes-mobile-shop-manager' ); ?></p>
 		<?php if ( array() === $cmshop['cashiers'] ) : ?>
 			<p class="cmshop-empty"><?php esc_html_e( 'No cashiers yet.', 'codereyes-mobile-shop-manager' ); ?></p>
 		<?php else : ?>

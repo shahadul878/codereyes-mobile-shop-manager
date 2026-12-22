@@ -124,6 +124,28 @@ final class PaymentsTest extends TestCase {
 		Cmshop_Payments::allocate( array( array( 'method' => 'cash', 'amount' => '-50' ) ), 10000, self::METHODS );
 	}
 
+	public function test_trade_ins_do_not_count_towards_the_method_limit(): void {
+		$trade  = array(
+			'method' => 'trade_in',
+			'amount' => '100',
+		);
+		$rows   = array( $trade, $trade, $trade );
+		$rows[] = array(
+			'method' => 'cash',
+			'amount' => '100',
+		);
+		$rows[] = array(
+			'method' => 'card',
+			'amount' => '100',
+		);
+		$rows[] = array(
+			'method' => 'bank_transfer',
+			'amount' => '100',
+		);
+
+		$this->assertSame( 60000, Cmshop_Payments::allocate( $rows, 60000, array_merge( self::METHODS, array( 'trade_in' ) ) )['paid'] );
+	}
+
 	public function test_too_many_rows_are_refused(): void {
 		$this->expectException( InvalidArgumentException::class );
 

@@ -127,9 +127,13 @@ final class Cmshop_Validator {
 			array_merge(
 				$raw,
 				array(
-					'item_type'  => Cmshop_Item::TYPE_PHONE,
-					'cost_price' => (string) ( $raw['value'] ?? '' ),
-					'sale_price' => (string) ( $raw['value'] ?? '' ),
+					'item_type'   => Cmshop_Item::TYPE_PHONE,
+					'cost_price'  => (string) ( $raw['value'] ?? '' ),
+					'sale_price'  => (string) ( $raw['value'] ?? '' ),
+					// Priced at what the shop paid, so it stays off sale until a manager prices it.
+					'status'      => Cmshop_Item::STATUS_RESERVED,
+					'image_id'    => '',
+					'gallery_ids' => '',
 				)
 			)
 		);
@@ -141,7 +145,7 @@ final class Cmshop_Validator {
 			$in->error( $field, $message );
 		}
 
-		if ( 'new' === ( $raw['grade'] ?? '' ) ) {
+		if ( 'new' === $item->data()['grade'] ) {
 			$in->error( 'grade', __( 'A traded-in phone is used: choose its condition.', 'codereyes-mobile-shop-manager' ) );
 		}
 

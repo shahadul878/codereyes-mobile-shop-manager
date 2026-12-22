@@ -454,6 +454,16 @@
 	 * @param {Object} entry Held entry.
 	 */
 	function resume( entry ) {
+		// Without the stock list every line would look sold and the held sale would be lost.
+		if ( 0 === state.tiles.length ) {
+			showError( __( 'The stock list has not loaded. Reload the page and try again.', 'codereyes-mobile-shop-manager' ) );
+			return;
+		}
+
+		if ( 0 < state.lines.length && ! window.confirm( __( 'Replace the sale you are working on? Hold it first to keep it.', 'codereyes-mobile-shop-manager' ) ) ) {
+			return;
+		}
+
 		const available = new Set( state.tiles.flatMap( ( tile ) => ( tile.options ? tile.options.flatMap( ( option ) => option.units.map( ( unit ) => unit.id ) ) : [ tile.id ] ) ) );
 		const lines = ( entry.cart.lines || [] ).filter( ( line ) => available.has( line.itemId ) );
 
@@ -704,9 +714,11 @@
 			ui.search.select();
 		} else if ( 'F8' === event.key && ! open ) {
 			event.preventDefault();
+			document.activeElement.blur(); // Applies a price still being typed.
 			pay();
 		} else if ( 'F9' === event.key && ! open ) {
 			event.preventDefault();
+			document.activeElement.blur();
 			hold();
 		} else if ( 'Enter' === event.key && open && 'done' === open.dataset.dialog && ! event.target.closest( 'a' ) ) {
 			event.preventDefault();

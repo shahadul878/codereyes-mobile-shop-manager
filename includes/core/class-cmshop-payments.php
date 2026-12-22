@@ -40,7 +40,8 @@ final class Cmshop_Payments {
 	 * @throws InvalidArgumentException With a message for the cashier.
 	 */
 	public static function allocate( array $rows, int $total, array $methods ): array {
-		if ( count( $rows ) > self::MAX_ROWS ) {
+		// Traded-in phones have their own limit.
+		if ( count( array_diff( array_column( $rows, 'method' ), array( self::TRADE_IN ) ) ) > self::MAX_ROWS ) {
 			throw new InvalidArgumentException( __( 'Use at most 5 payment methods in one sale.', 'codereyes-mobile-shop-manager' ) );
 		}
 

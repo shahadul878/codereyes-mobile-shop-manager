@@ -30,7 +30,6 @@ final class Cmshop_Returns {
 	public static function price( array $lines, array $wanted, int $subtotal, int $discount ): array {
 		$by_id      = array_column( $lines, null, 'id' );
 		$quantities = array_filter( array_map( 'intval', $wanted ) );
-		$gross      = 0;
 		$cost       = 0;
 
 		if ( array() === $quantities ) {
@@ -51,18 +50,38 @@ final class Cmshop_Returns {
 				throw new InvalidArgumentException( sprintf( __( 'Only %d of that item can still be returned.', 'codereyes-mobile-shop-manager' ), $left ) );
 			}
 
-			$gross += intdiv( Cmshop_Money::to_cents( (string) $line['line_total'] ) * $quantity, max( 1, (int) $line['quantity'] ) );
-			$cost  += Cmshop_Money::to_cents( (string) $line['unit_cost'] ) * $quantity;
+			$cost += Cmshop_Money::to_cents( (string) $line['unit_cost'] ) * $quantity;
 		}
 
-		// Each item's share of the sale discount comes off its refund.
-		$share = $subtotal > 0 ? intdiv( $gross * $discount, $subtotal ) : 0;
+		// Refund the difference between "returned so far" and "returned after this",
+		// so several small returns never add up to more than was paid.
+		$refund = self::returned_value( $lines, $quantities, $subtotal, $discount ) - self::returned_value( $lines, array(), $subtotal, $discount );
 
 		return array(
-			'refund'     => $gross - $share,
+			'refund'     => $refund,
 			'cost'       => $cost,
 			'quantities' => $quantities,
 		);
+	}
+
+	/**
+	 * What the customer paid for everything returned: line prices less their share of the discount.
+	 *
+	 * @param array[]         $lines    Sale lines.
+	 * @param array<int, int> $extra    Line ID => quantity returned on top of returned_qty.
+	 * @param int             $subtotal Sale subtotal (cents).
+	 * @param int             $discount Sale discount (cents).
+	 * @return int
+	 */
+	private static function returned_value( array $lines, array $extra, int $subtotal, int $discount ): int {
+		$gross = 0;
+
+		foreach ( $lines as $line ) {
+			$quantity = (int) $line['returned_qty'] + (int) ( $extra[ (int) $line['id'] ] ?? 0 );
+			$gross   += intdiv( Cmshop_Money::to_cents( (string) $line['line_total'] ) * $quantity, max( 1, (int) $line['quantity'] ) );
+		}
+
+		return $gross - ( $subtotal > 0 ? intdiv( $gross * $discount, $subtotal ) : 0 );
 	}
 
 	/**

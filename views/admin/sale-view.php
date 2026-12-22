@@ -13,6 +13,7 @@ $cmshop_sale     = $cmshop['sale'];
 $cmshop_format   = $cmshop['format'];
 $cmshop_settings = Cmshop_Settings::all();
 $cmshop_is_void  = 'void' === $cmshop_sale['status'];
+$cmshop_can_void = Cmshop_Staff::can_manage() && Cmshop_Sale_Repository::STATUS_COMPLETED === $cmshop_sale['status'] && 0 === (int) array_sum( array_column( $cmshop['lines'], 'returned_qty' ) );
 $cmshop_refunded = Cmshop_Money::to_cents( (string) ( $cmshop_sale['refunded'] ?? '0.00' ) );
 
 // Lines show how many came back.
@@ -84,7 +85,10 @@ if ( $cmshop_balance > 0 ) {
 	$cmshop_totals[] = array( __( 'Change', 'codereyes-mobile-shop-manager' ), Cmshop_Settings::money( Cmshop_Money::from_cents( -$cmshop_balance ) ), '' );
 }
 
-$cmshop_is_a4 = Cmshop_Invoice_Format::A4 === $cmshop_format;
+$cmshop_void_text = in_array( Cmshop_Payments::TRADE_IN, array_column( $cmshop_paid_in, 'method' ), true )
+	? __( 'Void this sale and put its items back in stock? Give the customer their traded-in phone back and delete it from Stock.', 'codereyes-mobile-shop-manager' )
+	: __( 'Void this sale and put its items back in stock?', 'codereyes-mobile-shop-manager' );
+$cmshop_is_a4     = Cmshop_Invoice_Format::A4 === $cmshop_format;
 ?>
 <div class="wrap cmshop-wrap">
 	<div class="cmshop-no-print">
@@ -98,8 +102,8 @@ $cmshop_is_a4 = Cmshop_Invoice_Format::A4 === $cmshop_format;
 		<?php if ( Cmshop_Staff::can_manage() && Cmshop_Sale_Repository::STATUS_COMPLETED === $cmshop_sale['status'] && $cmshop_balance <= 0 ) : ?>
 			<a class="page-title-action" href="<?php echo esc_url( Cmshop_View::url( 'cmshop-sales', array( 'action' => 'return', 'id' => (int) $cmshop_sale['id'] ) ) ); ?>"><?php esc_html_e( 'Return items', 'codereyes-mobile-shop-manager' ); ?></a>
 		<?php endif; ?>
-		<?php if ( Cmshop_Staff::can_manage() && ! $cmshop_is_void ) : ?>
-			<a class="page-title-action cmshop-danger cmshop-confirm" data-confirm="<?php esc_attr_e( 'Void this sale and put its items back in stock?', 'codereyes-mobile-shop-manager' ); ?>" href="<?php echo esc_url( Cmshop_View::action_url( 'void_sale', array( 'id' => (int) $cmshop_sale['id'] ) ) ); ?>"><?php esc_html_e( 'Void / return', 'codereyes-mobile-shop-manager' ); ?></a>
+		<?php if ( $cmshop_can_void ) : ?>
+			<a class="page-title-action cmshop-danger cmshop-confirm" data-confirm="<?php echo esc_attr( $cmshop_void_text ); ?>" href="<?php echo esc_url( Cmshop_View::action_url( 'void_sale', array( 'id' => (int) $cmshop_sale['id'] ) ) ); ?>"><?php esc_html_e( 'Void / return', 'codereyes-mobile-shop-manager' ); ?></a>
 		<?php endif; ?>
 		<hr class="wp-header-end">
 		<?php Cmshop_View::notice(); ?>

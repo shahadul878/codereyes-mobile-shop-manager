@@ -226,6 +226,25 @@ final class ValidatorTest extends TestCase {
 		$this->assertSame( '22000.00', $data['value'] );
 		$this->assertSame( array( 'screen', 'unlocked' ), $data['checks'] );
 		$this->assertSame( 1, $data['item']['quantity'] );
+		$this->assertSame( 'reserved', $data['item']['status'] );
+	}
+
+	public function test_trade_in_ignores_photos_and_refuses_new_in_any_case(): void {
+		$result = Cmshop_Validator::trade_in(
+			array(
+				'brand'       => 'Apple',
+				'model'       => 'iPhone 11',
+				'grade'       => 'New',
+				'imei1'       => '490154203237518',
+				'value'       => '100',
+				'image_id'    => '5',
+				'gallery_ids' => '5,6',
+			)
+		);
+
+		$this->assertArrayHasKey( 'grade', $result->errors() );
+		$this->assertSame( 0, $result->data()['item']['image_id'] );
+		$this->assertSame( '', $result->data()['item']['gallery_ids'] );
 	}
 
 	public function test_trade_in_must_be_used_with_imei_and_value(): void {

@@ -76,10 +76,23 @@ abstract class Cmshop_List_Table extends WP_List_Table {
 	 */
 	public function prepare_items(): void {
 		$per_page = $this->get_items_per_page( 'cmshop_per_page', Cmshop_Query::DEFAULT_PER_PAGE );
-		$result   = $this->repository->paginate( array_merge( self::request_args(), array( 'per_page' => $per_page ), array( 'filters' => $this->current_filters() ) ) );
+		$args     = self::request_args();
+		// Only sort by columns this user can see: the order alone would reveal hidden values such as profit.
+		$sortable = array_intersect_key( $this->get_sortable_columns(), $this->get_columns() );
+		$orderby  = isset( $sortable[ $args['orderby'] ] ) ? $args['orderby'] : '';
+		$result   = $this->repository->paginate(
+			array_merge(
+				$args,
+				array(
+					'orderby'  => $orderby,
+					'per_page' => $per_page,
+					'filters'  => $this->current_filters(),
+				)
+			)
+		);
 
 		$this->items           = $result['rows'];
-		$this->_column_headers = array( $this->get_columns(), array(), $this->get_sortable_columns(), $this->get_primary_column_name() );
+		$this->_column_headers = array( $this->get_columns(), array(), $sortable, $this->get_primary_column_name() );
 
 		$this->set_pagination_args(
 			array(

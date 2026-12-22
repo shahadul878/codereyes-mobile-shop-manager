@@ -49,6 +49,23 @@ final class ReturnsTest extends TestCase {
 		$this->assertSame( 1620000, $result['refund'] );
 	}
 
+	public function test_one_by_one_returns_never_refund_more_than_was_paid(): void {
+		$refunded = 0;
+
+		foreach ( array( 0, 1, 2 ) as $returned ) {
+			$line      = array(
+				'id'           => 1,
+				'quantity'     => 3,
+				'returned_qty' => $returned,
+				'line_total'   => '300.00',
+				'unit_cost'    => '60.00',
+			);
+			$refunded += Cmshop_Returns::price( array( $line ), array( 1 => 1 ), 30000, 10000 )['refund'];
+		}
+
+		$this->assertSame( 20000, $refunded );
+	}
+
 	public function test_cannot_return_more_than_left(): void {
 		$this->expectException( InvalidArgumentException::class );
 

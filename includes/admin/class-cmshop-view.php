@@ -243,7 +243,7 @@ final class Cmshop_View {
 			'repair_saved'     => array( 'success', __( 'Repair job saved.', 'codereyes-mobile-shop-manager' ) ),
 			'repair_deleted'   => array( 'success', __( 'Repair job deleted.', 'codereyes-mobile-shop-manager' ) ),
 			'sale_voided'      => array( 'success', __( 'Sale voided. Its items are back in stock.', 'codereyes-mobile-shop-manager' ) ),
-			'sale_not_voided'  => array( 'error', __( 'Only completed sales can be voided.', 'codereyes-mobile-shop-manager' ) ),
+			'sale_not_voided'  => array( 'error', __( 'Only completed sales without returned items can be voided. Use "Return items" for the rest.', 'codereyes-mobile-shop-manager' ) ),
 			'not_found'        => array( 'error', __( 'That record no longer exists.', 'codereyes-mobile-shop-manager' ) ),
 			'shift_opened'     => array( 'success', __( 'Shift opened. Good selling!', 'codereyes-mobile-shop-manager' ) ),
 			'petty_saved'      => array( 'success', __( 'Cash movement recorded.', 'codereyes-mobile-shop-manager' ) ),

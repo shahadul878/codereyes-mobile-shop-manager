@@ -140,4 +140,13 @@ final class HelpersTest extends TestCase {
 		$this->assertSame( 44, $copy['image_id'] );
 		$this->assertSame( '45,46', $copy['gallery_ids'] );
 	}
+
+	public function test_csv_cell_cannot_be_closed_early_with_a_backslash(): void {
+		$file = fopen( 'php://memory', 'w+' );
+		fputcsv( $file, array( 'x\\",=HYPERLINK("http://example.test","x")' ), ',', '"', Cmshop_Csv::ESCAPE );
+		rewind( $file );
+
+		// Every quote is doubled, so a spreadsheet sees one cell.
+		$this->assertSame( '"x\\"",=HYPERLINK(""http://example.test"",""x"")"' . "\n", stream_get_contents( $file ) );
+	}
 }

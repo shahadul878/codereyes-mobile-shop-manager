@@ -139,6 +139,14 @@ final class Cmshop_Plugin {
 			self::load( array( 'woo/class-cmshop-woo-brands.php', 'woo/class-cmshop-woo-models.php', 'woo/class-cmshop-woo-products.php', 'woo/class-cmshop-woo-orders.php' ) );
 			self::woo_products()->register();
 			( new Cmshop_Woo_Orders( self::items(), self::sales(), self::sales_service(), self::woo_models() ) )->register();
+
+			// WooCommerce sends users who cannot edit posts to "My account"; counter staff need wp-admin.
+			add_filter(
+				'woocommerce_disable_admin_bar',
+				static function ( $disable ) {
+					return $disable && ! Cmshop_Staff::can_sell();
+				}
+			);
 		}
 
 		if ( is_admin() ) {

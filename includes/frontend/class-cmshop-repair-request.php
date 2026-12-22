@@ -260,11 +260,8 @@ final class Cmshop_Repair_Request {
 			implode(
 				"\n",
 				array(
-					/* translators: %s: customer name. */
-					sprintf( __( 'Hello %s,', 'codereyes-mobile-shop-manager' ), $data['customer_name'] ),
-					'',
-					/* translators: %s: phone model. */
-					sprintf( __( 'We have your repair booking for your %s.', 'codereyes-mobile-shop-manager' ), $data['device'] ),
+					// Nothing typed into the form goes in here, or it could be used to send adverts to strangers.
+					__( 'We have your repair booking.', 'codereyes-mobile-shop-manager' ),
 					/* translators: %s: ticket code. */
 					sprintf( __( 'Your ticket number is %s. Bring the phone to the shop and quote this number. You can check progress on our website with the ticket number and the last 4 digits of your phone number.', 'codereyes-mobile-shop-manager' ), $code ),
 					'',

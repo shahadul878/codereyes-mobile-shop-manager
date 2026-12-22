@@ -159,6 +159,7 @@ defined( 'ABSPATH' ) || exit;
 					<label class="cmshop-pos-check"><input type="checkbox" name="checks" value="<?php echo esc_attr( $cmshop_key ); ?>"> <?php echo esc_html( $cmshop_label ); ?></label>
 				<?php endforeach; ?>
 			</fieldset>
+			<p class="description cmshop-pos-trade__wide"><?php esc_html_e( 'The phone goes into stock as "Reserved" until a manager sets its selling price.', 'codereyes-mobile-shop-manager' ); ?></p>
 			<p class="cmshop-pos-error cmshop-pos-trade__wide" data-trade-error hidden></p>
 			<button type="submit" class="button button-primary cmshop-pos-trade__wide"><?php esc_html_e( 'Add trade-in', 'codereyes-mobile-shop-manager' ); ?></button>
 		</form>
