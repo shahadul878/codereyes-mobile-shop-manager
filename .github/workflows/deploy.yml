@@ -1,43 +1,100 @@
-# Publishes a GitHub release to the WordPress.org plugin directory (SVN trunk + tag).
-# Needs repository secrets SVN_USERNAME and SVN_PASSWORD (your WordPress.org login)
-# and the repository variable WPORG_DEPLOY set to true.
-name: Deploy to WordPress.org
+# Every push to main is tested, then sent to WordPress.org:
+#   - new version number: publishes it (SVN trunk + tag) and makes a GitHub release with the ZIP
+#   - same version number: only readme.txt and the images in .wordpress-org are updated
+# To release, change the version in codereyes-mobile-shop-manager.php (header and
+# CMSHOP_VERSION) and readme.txt (Stable tag and changelog), then push.
+# Needs the repository secret SVN_PASSWORD (the WordPress.org SVN password).
+name: Publish to WordPress.org
 
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
 
 permissions:
-  contents: write
+  contents: read
+
+# One at a time, and never stop one halfway.
+concurrency:
+  group: wporg
+  cancel-in-progress: false
+
+env:
+  SLUG: codereyes-mobile-shop-manager
 
 jobs:
-  deploy:
-    # Skipped until the SVN secrets are added (after WordPress.org approves the plugin).
-    if: ${{ vars.WPORG_DEPLOY == 'true' }}
+  test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.4', '8.4']
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Check the tag matches the plugin version
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+
+      - name: Check PHP syntax
+        run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 -P4 php -l > /dev/null
+
+      - name: Run the unit tests
         run: |
-          tag="${GITHUB_REF_NAME#v}"
-          header=$(grep -m1 -E '^\s*\*\s*Version:' codereyes-mobile-shop-manager.php | awk '{print $NF}')
-          stable=$(grep -m1 -E '^Stable tag:' readme.txt | awk '{print $NF}')
-          echo "tag=$tag header=$header stable=$stable"
-          test "$tag" = "$header" && test "$tag" = "$stable"
+          composer install --no-interaction --no-progress
+          composer test
 
-      - name: Deploy to WordPress.org
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check the version numbers agree
+        id: version
+        run: |
+          header=$(sed -nE 's/^ \* Version: +([^ ]+)$/\1/p' "$SLUG.php")
+          constant=$(sed -nE "s/.*'CMSHOP_VERSION', '([^']+)'.*/\1/p" "$SLUG.php")
+          stable=$(sed -nE 's/^Stable tag: *([^ ]+)$/\1/p' readme.txt)
+          echo "header=$header constant=$constant stable=$stable"
+          test -n "$header" && test "$header" = "$constant" && test "$header" = "$stable"
+          # The changelog entry becomes the GitHub release notes.
+          awk -v v="= $header =" '/^== /{changes=($0=="== Changelog ==")} /^= /{on=(changes && $0==v); next} on' readme.txt > "$RUNNER_TEMP/notes.md"
+          grep -q '^\* ' "$RUNNER_TEMP/notes.md" || { echo "::error::readme.txt has no changelog for $header"; exit 1; }
+          status=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 "https://plugins.svn.wordpress.org/$SLUG/tags/$header/")
+          case "$status" in
+            200) published=true ;;
+            404) published=false ;;
+            *) echo "::error::WordPress.org answered $status"; exit 1 ;;
+          esac
+          echo "version=$header" >> "$GITHUB_OUTPUT"
+          echo "published=$published" >> "$GITHUB_OUTPUT"
+
+      # Does nothing but build the ZIP when this version is already published.
+      - name: Publish the new version
         id: deploy
-        uses: 10up/action-wordpress-plugin-deploy@2.3.0
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
         with:
           generate-zip: true
         env:
-          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_USERNAME: shahadul878
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-          SLUG: codereyes-mobile-shop-manager
-          ASSETS_DIR: .wordpress-org
+          VERSION: ${{ steps.version.outputs.version }}
 
-      - name: Attach the ZIP to the release
+      - name: Update the readme and images
+        if: steps.version.outputs.published == 'true'
+        uses: 10up/action-wordpress-plugin-asset-update@2480306f6f693672726d08b5917ea114cb2825f7 # 2.2.0
+        env:
+          SVN_USERNAME: shahadul878
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          IGNORE_OTHER_FILES: true
+
+      - name: Create the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$GITHUB_REF_NAME" "${{ steps.deploy.outputs.zip-path }}" --clobber
+          VERSION: ${{ steps.version.outputs.version }}
+          ZIP: ${{ steps.deploy.outputs.zip-path }}
+        run: |
+          gh release view "v$VERSION" > /dev/null 2>&1 ||
+            gh release create "v$VERSION" "$ZIP" --target "$GITHUB_SHA" --title "Codereyes Mobile Shop Manager $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
