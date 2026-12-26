@@ -168,6 +168,7 @@ The Geist typeface by Vercel is bundled under the SIL Open Font License 1.1 (ass
 7. Repairs moving through each stage, with ticket codes.
 8. Phones in stock on your website (block, Elementor widget or shortcode).
 9. Customers track their repair on your website with the ticket code.
+10. The optional login page with your shop's name, address and phone number.
 
 == Changelog ==
 
@@ -176,6 +177,7 @@ The Geist typeface by Vercel is bundled under the SIL Open Font License 1.1 (ass
 * New: an optional login page with your shop's name, logo, contact details and a clock (off until you turn it on in Settings).
 * New: a redesigned dashboard for managers and cashiers. Cashiers go straight to it when they log in.
 * Fix: receipts, invoices and price stickers no longer print an extra blank page.
+* Fix: the phone name on price stickers is no longer cut off.
 * Fix: wide tables no longer push the page sideways on phones.
 
 = 1.5.1 =
